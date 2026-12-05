@@ -1,0 +1,71 @@
+[project]
+name = "h2h-whatsapp-backend"
+version = "1.0.0"
+description = "Hair 2 Hair Studio WhatsApp AI backend (FastAPI, Meta Cloud API, NVIDIA/Groq LLM, Jev decisions)"
+requires-python = ">=3.11"
+dependencies = [
+  "fastapi>=0.115",
+  "uvicorn[standard]>=0.30",
+  "pydantic-settings>=2.5",
+  "email-validator>=2.1",
+  # Keep <2.1: Windows Application Control blocked the 2.1 compiled extension on the dev box.
+  "sqlalchemy[asyncio]>=2.0.30,<2.1",
+  "asyncpg>=0.29",
+  "aiosqlite>=0.20",
+  "alembic>=1.13",
+  "httpx>=0.27",
+  "pyjwt>=2.9",
+  "pwdlib[argon2]>=0.2",
+  "python-multipart>=0.0.9",
+  "redis>=5.0",
+  "pgvector>=0.3",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8", "pytest-asyncio>=0.24", "ruff>=0.6", "mypy>=1.11"]
+pgtest = ["pgserver>=0.1.4"]
+
+[tool.setuptools.packages.find]
+include = ["app*"]
+
+[tool.pytest.ini_options]
+asyncio_mode = "auto"
+asyncio_default_fixture_loop_scope = "function"
+pythonpath = ["."]
+testpaths = ["tests"]
+filterwarnings = [
+  "ignore::DeprecationWarning:starlette.*",
+  "ignore::DeprecationWarning:pydantic.*",
+  "ignore::DeprecationWarning:sqlalchemy.*",
+  "ignore::DeprecationWarning:passlib.*",
+]
+
+[tool.ruff]
+line-length = 120
+target-version = "py311"
+extend-exclude = ["legacy", ".venv"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP", "S", "ASYNC", "BLE"]
+ignore = [
+  "B008",    # FastAPI Depends()/Query() in signatures is idiomatic
+  "BLE001",  # broad catches are intentional at provider/worker boundaries (always logged)
+  "S105",    # false positives on token-type literals
+  "S311",    # random only used for retry jitter, not security
+  "E501",    # long strings in prompts/messages are deliberate
+]
+
+[tool.ruff.lint.per-file-ignores]
+"tests/**" = ["S101", "S105", "S106", "S107", "S108", "S603"]
+# Asserts in app/ only guard internal invariants (row re-selected right after an upsert) for type narrowing.
+"app/**" = ["S101"]
+"evals/**" = ["S101"]
+"scripts/run_eval.py" = ["S101", "T201", "E402"]
+"alembic/**" = ["E501", "I001"]
+"scripts/**" = ["E402", "T201"]
+
+[tool.mypy]
+python_version = "3.11"
+ignore_missing_imports = true
+warn_unused_ignores = false
+exclude = ["legacy/", "alembic/versions/", ".venv/"]

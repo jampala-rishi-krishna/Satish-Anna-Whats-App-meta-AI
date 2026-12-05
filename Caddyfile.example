@@ -1,0 +1,15 @@
+# Copy to ./Caddyfile and replace the domain. Caddy obtains HTTPS certificates automatically
+# once DNS for the domain points at this server and ports 80/443 are open.
+# Meta callback URL will then be: https://api.example.com/webhooks/whatsapp
+api.example.com {
+	encode gzip
+	request_body {
+		max_size 2MB
+	}
+	reverse_proxy api:8000 {
+		header_up X-Forwarded-Proto {scheme}
+	}
+	header {
+		-Server
+	}
+}

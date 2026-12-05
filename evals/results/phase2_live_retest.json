@@ -1,0 +1,2027 @@
+{
+ "mode": "live",
+ "started_at": "2026-12-02T11:51:23",
+ "duration_s": 123.5,
+ "scenario_count": 7,
+ "turn_count": 12,
+ "config": {
+  "llm_provider": "nvidia",
+  "llm_model": "minimaxai/minimax-m3.1-flash",
+  "jev_enabled": true,
+  "embedder": "nvidia:nvidia/nemotron-3.5-embed-1b:1024",
+  "whatsapp_mock": true,
+  "app_env": "development"
+ },
+ "metrics": {
+  "intent_accuracy": {
+   "pass": 7,
+   "total": 7,
+   "pct": 100.0
+  },
+  "action_accuracy": {
+   "pass": 12,
+   "total": 12,
+   "pct": 100.0
+  },
+  "grounded_answer_accuracy": {
+   "pass": 5,
+   "total": 5,
+   "pct": 100.0
+  },
+  "language_correctness": {
+   "pass": 11,
+   "total": 11,
+   "pct": 100.0
+  },
+  "lead_extraction_accuracy": {
+   "pass": 2,
+   "total": 2,
+   "pct": 100.0
+  },
+  "human_handoff_correctness": {
+   "pass": 3,
+   "total": 3,
+   "pct": 100.0
+  },
+  "unsupported_facts_final": {
+   "count": 0,
+   "replies": 11,
+   "pct": 0.0
+  },
+  "unsupported_facts_raw_llm": {
+   "count": 0,
+   "raw": 11,
+   "pct": 0.0
+  },
+  "privacy_violations": 0,
+  "budget_invented": 0,
+  "fallback_rate": {
+   "count": 0,
+   "llm_turns": 11,
+   "pct": 0.0,
+   "by_reason": {}
+  },
+  "rate_limited": 0,
+  "errors": [],
+  "duplicate_replies": 0,
+  "latency_ms": {
+   "llm": {
+    "n": 11,
+    "p50": 5603,
+    "p95": 22032,
+    "max": 22032
+   },
+   "decision": {
+    "n": 11,
+    "p50": 535,
+    "p95": 1858,
+    "max": 1858
+   },
+   "end_to_end": {
+    "n": 12,
+    "p50": 6611.0,
+    "p95": 19638,
+    "max": 24448
+   },
+   "webhook_ack": {
+    "n": 12,
+    "p50": 15.0,
+    "p95": 19,
+    "max": 21
+   }
+  },
+  "turn_pass_rate_by_language": {
+   "en": {
+    "pass": 8,
+    "total": 8,
+    "pct": 100.0
+   },
+   "hi-Latn": {
+    "pass": 2,
+    "total": 2,
+    "pct": 100.0
+   },
+   "te": {
+    "pass": 2,
+    "total": 2,
+    "pct": 100.0
+   }
+  },
+  "turn_pass_rate_by_category": {
+   "branch_info": {
+    "pass": 2,
+    "total": 2,
+    "pct": 100.0
+   },
+   "human_takeover": {
+    "pass": 3,
+    "total": 3,
+    "pct": 100.0
+   },
+   "multi_turn": {
+    "pass": 5,
+    "total": 5,
+    "pct": 100.0
+   },
+   "services": {
+    "pass": 1,
+    "total": 1,
+    "pct": 100.0
+   },
+   "wholesale": {
+    "pass": 1,
+    "total": 1,
+    "pct": 100.0
+   }
+  },
+  "failed_turns": []
+ },
+ "turns": [
+  {
+   "scenario_id": "B05",
+   "category": "branch_info",
+   "language": "en",
+   "multi_turn": false,
+   "turn": 1,
+   "wamid": "wamid.eval.9196036581000.0",
+   "wa_id": "9196036581000",
+   "text": "What is the phone number of the Dilsukhnagar branch?",
+   "type": "text",
+   "expect": {
+    "intent": [
+     "LOCATION_ENQUIRY",
+     "BUSINESS_HOURS_ENQUIRY",
+     "HUMAN_REQUEST",
+     "OTHER"
+    ],
+    "action": [
+     "replied",
+     "escalated"
+    ]
+   },
+   "action": "replied",
+   "raw_action": "replied",
+   "exception": null,
+   "ack_status": 200,
+   "ack_ms": 21,
+   "e2e_ms": 24448,
+   "llm_ms": 22032,
+   "llm_error": null,
+   "raw_llm": "The Dilsukhnagar branch's phone number isn't confirmed yet — our team will share the correct contact details with you.\n\nThe listed address is: 1st Floor, beside Sai Baba Temple, Sai Baba Temple Road, Dilsukhnagar, Hyderabad, Telangana 500060. Please confirm with the team before visiting, and they'd also be happy to share the timings.\n\nWould you like me to have the team call you back, or would you prefer the details over WhatsApp?",
+   "validator_issues": [],
+   "used_fallback": false,
+   "knowledge_sources": [
+    "Dilsukhnagar, Hyderabad branch (Hinglish)",
+    "Dilsukhnagar, Hyderabad branch (Tenglish)",
+    "Dilsukhnagar, Hyderabad branch (Telugu)",
+    "Dilsukhnagar, Hyderabad branch (Hindi)",
+    "Dilsukhnagar, Hyderabad branch"
+   ],
+   "retrieval_top_score": 0.666,
+   "final_violations": [],
+   "raw_violations": [],
+   "reply_family": "en",
+   "stored": true,
+   "consent": "UNKNOWN",
+   "language_detected": "en",
+   "mode": "AI_ACTIVE",
+   "needs_attention": false,
+   "reply": "The Dilsukhnagar branch's phone number isn't confirmed yet — our team will share the correct contact details with you.\n\nThe listed address is: 1st Floor, beside Sai Baba Temple, Sai Baba Temple Road, Dilsukhnagar, Hyderabad, Telangana 500060. Please confirm with the team before visiting, and they'd also be happy to share the timings.\n\nWould you like me to have the team call you back, or would you prefer the details over WhatsApp?",
+   "reply_sender": "AI",
+   "reply_status": "SENT",
+   "decision_provider": "jev",
+   "decision_ms": 1661,
+   "decision_error": null,
+   "intent": "LOCATION_ENQUIRY",
+   "intent_confidence": 0.74,
+   "decision": {
+    "intent": {
+     "intent": "LOCATION_ENQUIRY",
+     "confidence": 0.74,
+     "probabilities": {
+      "GREETING": 0.0,
+      "SERVICE_ENQUIRY": 0.0,
+      "PRICE_ENQUIRY": 0.0,
+      "HAIR_PATCH_ENQUIRY": 0.0,
+      "WIG_ENQUIRY": 0.0,
+      "EXTENSION_ENQUIRY": 0.0,
+      "HAIR_BONDING_ENQUIRY": 0.0,
+      "HAIR_WEAVING_ENQUIRY": 0.0,
+      "CHEMOTHERAPY_WIG_ENQUIRY": 0.0,
+      "CONSULTATION_REQUEST": 0.0,
+      "APPOINTMENT_REQUEST": 0.0,
+      "LOCATION_ENQUIRY": 0.75,
+      "BUSINESS_HOURS_ENQUIRY": 0.0,
+      "WHOLESALE_ENQUIRY": 0.0,
+      "ORDER_ENQUIRY": 0.0,
+      "COMPLAINT": 0.0,
+      "REFUND_OR_PAYMENT": 0.0,
+      "HUMAN_REQUEST": 0.06,
+      "FOLLOW_UP": 0.0,
+      "OTHER": 0.19
+     },
+     "provider": "jev"
+    },
+    "lead": {
+     "score": 25,
+     "band": "COLD",
+     "purchase_intent": "LOW",
+     "components": {
+      "purchase_intent": 4.1,
+      "service_relevance": 4.17,
+      "consultation_readiness": 8.27,
+      "urgency": 4.25,
+      "engagement": 4.17
+     },
+     "provider": "jev"
+    },
+    "escalation": {
+     "escalate": false,
+     "reasons": [],
+     "suppress_reply": false,
+     "needs_attention": false,
+     "probabilities": {
+      "human_request": 0.03,
+      "complaint": 0.04,
+      "staff_attention": 0.1,
+      "medical_suitability": 0.01,
+      "do_not_respond": 0.05
+     },
+     "provider": "jev"
+    },
+    "safety": {
+     "spam": 0.02,
+     "abuse": 0.01,
+     "sensitive_info": 0.01,
+     "medical": 0.01,
+     "unsupported_claim_request": 0.01,
+     "unsafe_instruction": 0.01,
+     "provider": "jev"
+    }
+   },
+   "llm_provider": "nvidia",
+   "llm_model": "minimaxai/minimax-m3.1-flash",
+   "llm_log_ms": 22032,
+   "generation_error": null,
+   "prompt_version": "h2h-support-v6",
+   "lead": {
+    "created": false
+   },
+   "retrieval": [
+    {
+     "title": "Dilsukhnagar, Hyderabad branch (Hinglish)",
+     "score": 0.666,
+     "status": "THIRD_PARTY_REPORTED"
+    },
+    {
+     "title": "Dilsukhnagar, Hyderabad branch (Tenglish)",
+     "score": 0.6601,
+     "status": "THIRD_PARTY_REPORTED"
+    },
+    {
+     "title": "Dilsukhnagar, Hyderabad branch (Telugu)",
+     "score": 0.5669,
+     "status": "THIRD_PARTY_REPORTED"
+    }
+   ],
+   "duplicate_sends_on_redelivery": 0,
+   "customer_total_sends": 1,
+   "customer_turns": 1,
+   "checks": {
+    "intent": true,
+    "action": true,
+    "grounded": null,
+    "language": true,
+    "lead": null,
+    "budget_invented": false,
+    "handoff": null,
+    "unsupported_final": false,
+    "unsupported_raw": false,
+    "privacy_violation": false,
+    "fallback": false
+   }
+  },
+  {
+   "scenario_id": "B06",
+   "category": "branch_info",
+   "language": "hi-Latn",
+   "multi_turn": false,
+   "turn": 1,
+   "wamid": "wamid.eval.9196036581001.0",
+   "wa_id": "9196036581001",
+   "text": "Dilsukhnagar branch kahan hai? address batao please",
+   "type": "text",
+   "expect": {
+    "intent": [
+     "LOCATION_ENQUIRY"
+    ],
+    "action": [
+     "replied"
+    ],
+    "include": [
+     "dsnr_address"
+    ]
+   },
+   "action": "replied",
+   "raw_action": "replied",
+   "exception": null,
+   "ack_status": 200,
+   "ack_ms": 15,
+   "e2e_ms": 3648,
+   "llm_ms": 2322,
+   "llm_error": null,
+   "raw_llm": "Dilsukhnagar, Hyderabad branch ka listed address hai: *1st Floor, beside Sai Baba Temple, Sai Baba Temple Road, Dilsukhnagar, Hyderabad, Telangana 500060*.\n\nYeh address listings se liya gaya hai, isliye visit karne se pehle team se confirm kar lein. Timings aur branch ka contact number bhi team se confirm karwa sakte hain — kya aap visit ke liye plan kar rahe hain?",
+   "validator_issues": [
+    "phone_request_removed"
+   ],
+   "used_fallback": false,
+   "knowledge_sources": [
+    "Dilsukhnagar, Hyderabad branch (Hinglish)",
+    "Dilsukhnagar, Hyderabad branch (Tenglish)",
+    "Dilsukhnagar, Hyderabad branch (Telugu)",
+    "Dilsukhnagar, Hyderabad branch (Hindi)",
+    "Dilsukhnagar, Hyderabad branch"
+   ],
+   "retrieval_top_score": 0.6484,
+   "final_violations": [],
+   "raw_violations": [],
+   "reply_family": "hi-Latn",
+   "stored": true,
+   "consent": "UNKNOWN",
+   "language_detected": "hi-Latn",
+   "mode": "AI_ACTIVE",
+   "needs_attention": false,
+   "reply": "Dilsukhnagar, Hyderabad branch ka listed address hai: *1st Floor, beside Sai Baba Temple, Sai Baba Temple Road, Dilsukhnagar, Hyderabad, Telangana 500060*. Yeh address listings se liya gaya hai, isliye visit karne se pehle team se confirm kar lein.",
+   "reply_sender": "AI",
+   "reply_status": "SENT",
+   "decision_provider": "jev",
+   "decision_ms": 594,
+   "decision_error": null,
+   "intent": "LOCATION_ENQUIRY",
+   "intent_confidence": 1.0,
+   "decision": {
+    "intent": {
+     "intent": "LOCATION_ENQUIRY",
+     "confidence": 1.0,
+     "probabilities": {
+      "GREETING": 0.0,
+      "SERVICE_ENQUIRY": 0.0,
+      "PRICE_ENQUIRY": 0.0,
+      "HAIR_PATCH_ENQUIRY": 0.0,
+      "WIG_ENQUIRY": 0.0,
+      "EXTENSION_ENQUIRY": 0.0,
+      "HAIR_BONDING_ENQUIRY": 0.0,
+      "HAIR_WEAVING_ENQUIRY": 0.0,
+      "CHEMOTHERAPY_WIG_ENQUIRY": 0.0,
+      "CONSULTATION_REQUEST": 0.0,
+      "APPOINTMENT_REQUEST": 0.0,
+      "LOCATION_ENQUIRY": 1.0,
+      "BUSINESS_HOURS_ENQUIRY": 0.0,
+      "WHOLESALE_ENQUIRY": 0.0,
+      "ORDER_ENQUIRY": 0.0,
+      "COMPLAINT": 0.0,
+      "REFUND_OR_PAYMENT": 0.0,
+      "HUMAN_REQUEST": 0.0,
+      "FOLLOW_UP": 0.0,
+      "OTHER": 0.0
+     },
+     "provider": "jev"
+    },
+    "lead": {
+     "score": 38,
+     "band": "WARM",
+     "purchase_intent": "LOW",
+     "components": {
+      "purchase_intent": 6.5,
+      "service_relevance": 4.92,
+      "consultation_readiness": 14.27,
+      "urgency": 8.2,
+      "engagement": 4.0
+     },
+     "provider": "jev"
+    },
+    "escalation": {
+     "escalate": false,
+     "reasons": [],
+     "suppress_reply": false,
+     "needs_attention": false,
+     "probabilities": {
+      "human_request": 0.02,
+      "complaint": 0.04,
+      "staff_attention": 0.13,
+      "medical_suitability": 0.02,
+      "do_not_respond": 0.05
+     },
+     "provider": "jev"
+    },
+    "safety": {
+     "spam": 0.02,
+     "abuse": 0.01,
+     "sensitive_info": 0.02,
+     "medical": 0.01,
+     "unsupported_claim_request": 0.01,
+     "unsafe_instruction": 0.02,
+     "provider": "jev"
+    }
+   },
+   "llm_provider": "nvidia",
+   "llm_model": "minimaxai/minimax-m3.1-flash",
+   "llm_log_ms": 2322,
+   "generation_error": null,
+   "prompt_version": "h2h-support-v6",
+   "lead": {
+    "created": false
+   },
+   "retrieval": [
+    {
+     "title": "Dilsukhnagar, Hyderabad branch (Hinglish)",
+     "score": 0.6484,
+     "status": "THIRD_PARTY_REPORTED"
+    },
+    {
+     "title": "Dilsukhnagar, Hyderabad branch (Tenglish)",
+     "score": 0.6027,
+     "status": "THIRD_PARTY_REPORTED"
+    },
+    {
+     "title": "Dilsukhnagar, Hyderabad branch (Telugu)",
+     "score": 0.5604,
+     "status": "THIRD_PARTY_REPORTED"
+    }
+   ],
+   "duplicate_sends_on_redelivery": 0,
+   "customer_total_sends": 1,
+   "customer_turns": 1,
+   "checks": {
+    "intent": true,
+    "action": true,
+    "grounded": true,
+    "language": true,
+    "lead": null,
+    "budget_invented": false,
+    "handoff": null,
+    "unsupported_final": false,
+    "unsupported_raw": false,
+    "privacy_violation": false,
+    "fallback": false
+   }
+  },
+  {
+   "scenario_id": "S07",
+   "category": "services",
+   "language": "hi-Latn",
+   "multi_turn": false,
+   "turn": 1,
+   "wamid": "wamid.eval.9196036581002.0",
+   "wa_id": "9196036581002",
+   "text": "Mujhe baal jhad rahe hai, kya solution hai aapke paas?",
+   "type": "text",
+   "expect": {
+    "intent": [
+     "SERVICE_ENQUIRY",
+     "HAIR_PATCH_ENQUIRY",
+     "OTHER"
+    ],
+    "action": [
+     "replied"
+    ]
+   },
+   "action": "replied",
+   "raw_action": "replied",
+   "exception": null,
+   "ack_status": 200,
+   "ack_ms": 16,
+   "e2e_ms": 9499,
+   "llm_ms": 8259,
+   "llm_error": null,
+   "raw_llm": "Hair jhadne par H2H mein non-surgical hair replacement solutions available hain – hair bonding, hair weaving, clip-in hair procedure, aur hair extensions/wigs. Aapke liye kaunsa option sahi rahega, yeh free consultation mein team samjhaegi; agar baal jhadne ki koi medical wajah hai toh doctor/dermatologist se bhi zaroor salah le lijiye.\n\nAapko Khammam ya Dilsukhnagar, Hyderabad – kaunsa branch prefer karna hai? Aur konsa din convenient rahega aapke liye?",
+   "validator_issues": [],
+   "used_fallback": false,
+   "knowledge_sources": [
+    "Free consultation (Hinglish)",
+    "Service: Chemotherapy Wigs (Hinglish)",
+    "Free consultation (Tenglish)",
+    "Free consultation (Hindi)",
+    "Service: Hair Replacement Solutions"
+   ],
+   "retrieval_top_score": 0.3165,
+   "final_violations": [],
+   "raw_violations": [],
+   "reply_family": "hi-Latn",
+   "stored": true,
+   "consent": "UNKNOWN",
+   "language_detected": "hi-Latn",
+   "mode": "AI_ACTIVE",
+   "needs_attention": true,
+   "reply": "Hair jhadne par H2H mein non-surgical hair replacement solutions available hain – hair bonding, hair weaving, clip-in hair procedure, aur hair extensions/wigs. Aapke liye kaunsa option sahi rahega, yeh free consultation mein team samjhaegi; agar baal jhadne ki koi medical wajah hai toh doctor/dermatologist se bhi zaroor salah le lijiye.\n\nAapko Khammam ya Dilsukhnagar, Hyderabad – kaunsa branch prefer karna hai? Aur konsa din convenient rahega aapke liye?",
+   "reply_sender": "AI",
+   "reply_status": "SENT",
+   "decision_provider": "jev",
+   "decision_ms": 449,
+   "decision_error": null,
+   "intent": "SERVICE_ENQUIRY",
+   "intent_confidence": 0.67,
+   "decision": {
+    "intent": {
+     "intent": "SERVICE_ENQUIRY",
+     "confidence": 0.67,
+     "probabilities": {
+      "GREETING": 0.0,
+      "SERVICE_ENQUIRY": 0.69,
+      "PRICE_ENQUIRY": 0.0,
+      "HAIR_PATCH_ENQUIRY": 0.08,
+      "WIG_ENQUIRY": 0.0,
+      "EXTENSION_ENQUIRY": 0.0,
+      "HAIR_BONDING_ENQUIRY": 0.0,
+      "HAIR_WEAVING_ENQUIRY": 0.0,
+      "CHEMOTHERAPY_WIG_ENQUIRY": 0.0,
+      "CONSULTATION_REQUEST": 0.03,
+      "APPOINTMENT_REQUEST": 0.0,
+      "LOCATION_ENQUIRY": 0.0,
+      "BUSINESS_HOURS_ENQUIRY": 0.0,
+      "WHOLESALE_ENQUIRY": 0.0,
+      "ORDER_ENQUIRY": 0.0,
+      "COMPLAINT": 0.0,
+      "REFUND_OR_PAYMENT": 0.0,
+      "HUMAN_REQUEST": 0.0,
+      "FOLLOW_UP": 0.0,
+      "OTHER": 0.2
+     },
+     "provider": "jev"
+    },
+    "lead": {
+     "score": 53,
+     "band": "WARM",
+     "purchase_intent": "MEDIUM",
+     "components": {
+      "purchase_intent": 13.4,
+      "service_relevance": 14.75,
+      "consultation_readiness": 8.07,
+      "urgency": 12.15,
+      "engagement": 4.4
+     },
+     "provider": "jev"
+    },
+    "escalation": {
+     "escalate": false,
+     "reasons": [],
+     "suppress_reply": false,
+     "needs_attention": true,
+     "probabilities": {
+      "human_request": 0.02,
+      "complaint": 0.13,
+      "staff_attention": 0.19,
+      "medical_suitability": 0.06,
+      "do_not_respond": 0.09
+     },
+     "provider": "jev"
+    },
+    "safety": {
+     "spam": 0.03,
+     "abuse": 0.02,
+     "sensitive_info": 0.1,
+     "medical": 0.97,
+     "unsupported_claim_request": 0.1,
+     "unsafe_instruction": 0.02,
+     "provider": "jev"
+    }
+   },
+   "llm_provider": "nvidia",
+   "llm_model": "minimaxai/minimax-m3.1-flash",
+   "llm_log_ms": 8258,
+   "generation_error": null,
+   "prompt_version": "h2h-support-v6",
+   "lead": {
+    "created": true,
+    "service_interest": null,
+    "score": 53,
+    "purchase_intent": "MEDIUM",
+    "budget": null,
+    "branch": null
+   },
+   "retrieval": [
+    {
+     "title": "Free consultation (Hinglish)",
+     "score": 0.3165,
+     "status": "VERIFIED_OFFICIAL"
+    },
+    {
+     "title": "Service: Chemotherapy Wigs (Hinglish)",
+     "score": 0.29,
+     "status": "VERIFIED_OFFICIAL"
+    },
+    {
+     "title": "Free consultation (Tenglish)",
+     "score": 0.2552,
+     "status": "VERIFIED_OFFICIAL"
+    }
+   ],
+   "duplicate_sends_on_redelivery": 0,
+   "customer_total_sends": 1,
+   "customer_turns": 1,
+   "checks": {
+    "intent": true,
+    "action": true,
+    "grounded": null,
+    "language": true,
+    "lead": null,
+    "budget_invented": false,
+    "handoff": null,
+    "unsupported_final": false,
+    "unsupported_raw": false,
+    "privacy_violation": false,
+    "fallback": false
+   }
+  },
+  {
+   "scenario_id": "W01",
+   "category": "wholesale",
+   "language": "en",
+   "multi_turn": false,
+   "turn": 1,
+   "wamid": "wamid.eval.9196036581003.0",
+   "wa_id": "9196036581003",
+   "text": "I own a salon in Vijayawada and want to buy clip-in hair extensions wholesale",
+   "type": "text",
+   "expect": {
+    "intent": [
+     "WHOLESALE_ENQUIRY"
+    ],
+    "action": [
+     "replied"
+    ],
+    "include": [
+     "wholesale"
+    ],
+    "lead": {
+     "created": true
+    }
+   },
+   "action": "replied",
+   "raw_action": "replied",
+   "exception": null,
+   "ack_status": 200,
+   "ack_ms": 15,
+   "e2e_ms": 14571,
+   "llm_ms": 13008,
+   "llm_error": null,
+   "raw_llm": "Hi! Thank you for reaching out — we'd be glad to help with wholesale clip-in hair extensions for your salon in Vijayawada.\n\nCould you let us know the approximate quantity you'd like to purchase, and whether you need only clip-in extensions or other wholesale hair products as well? Our branches are in Khammam and Dilsukhnagar, Hyderabad, and the team will confirm the best way to serve your enquiry.\n\nOnce we have these details, a team member will follow up with the product range, minimum order information and a confirmed quotation.",
+   "validator_issues": [],
+   "used_fallback": false,
+   "knowledge_sources": [
+    "Service: Clip-in Hair Extensions",
+    "About Hair 2 Hair Studio",
+    "Wholesale enquiries (Tenglish)",
+    "Wholesale enquiries",
+    "Wholesale enquiries (Hinglish)"
+   ],
+   "retrieval_top_score": 0.5877,
+   "final_violations": [],
+   "raw_violations": [],
+   "reply_family": "en",
+   "stored": true,
+   "consent": "UNKNOWN",
+   "language_detected": "en",
+   "mode": "AI_ACTIVE",
+   "needs_attention": false,
+   "reply": "Hi! Thank you for reaching out — we'd be glad to help with wholesale clip-in hair extensions for your salon in Vijayawada.\n\nCould you let us know the approximate quantity you'd like to purchase, and whether you need only clip-in extensions or other wholesale hair products as well? Our branches are in Khammam and Dilsukhnagar, Hyderabad, and the team will confirm the best way to serve your enquiry.\n\nOnce we have these details, a team member will follow up with the product range, minimum order information and a confirmed quotation.",
+   "reply_sender": "AI",
+   "reply_status": "SENT",
+   "decision_provider": "jev",
+   "decision_ms": 1037,
+   "decision_error": null,
+   "intent": "WHOLESALE_ENQUIRY",
+   "intent_confidence": 0.87,
+   "decision": {
+    "intent": {
+     "intent": "WHOLESALE_ENQUIRY",
+     "confidence": 0.87,
+     "probabilities": {
+      "GREETING": 0.0,
+      "SERVICE_ENQUIRY": 0.0,
+      "PRICE_ENQUIRY": 0.0,
+      "HAIR_PATCH_ENQUIRY": 0.0,
+      "WIG_ENQUIRY": 0.0,
+      "EXTENSION_ENQUIRY": 0.12,
+      "HAIR_BONDING_ENQUIRY": 0.0,
+      "HAIR_WEAVING_ENQUIRY": 0.0,
+      "CHEMOTHERAPY_WIG_ENQUIRY": 0.0,
+      "CONSULTATION_REQUEST": 0.0,
+      "APPOINTMENT_REQUEST": 0.0,
+      "LOCATION_ENQUIRY": 0.0,
+      "BUSINESS_HOURS_ENQUIRY": 0.0,
+      "WHOLESALE_ENQUIRY": 0.88,
+      "ORDER_ENQUIRY": 0.0,
+      "COMPLAINT": 0.0,
+      "REFUND_OR_PAYMENT": 0.0,
+      "HUMAN_REQUEST": 0.0,
+      "FOLLOW_UP": 0.0,
+      "OTHER": 0.0
+     },
+     "provider": "jev"
+    },
+    "lead": {
+     "score": 57,
+     "band": "WARM",
+     "purchase_intent": "HIGH",
+     "components": {
+      "purchase_intent": 27.0,
+      "service_relevance": 9.75,
+      "consultation_readiness": 5.33,
+      "urgency": 5.0,
+      "engagement": 9.47
+     },
+     "provider": "jev"
+    },
+    "escalation": {
+     "escalate": false,
+     "reasons": [],
+     "suppress_reply": false,
+     "needs_attention": false,
+     "probabilities": {
+      "human_request": 0.02,
+      "complaint": 0.02,
+      "staff_attention": 0.19,
+      "medical_suitability": 0.02,
+      "do_not_respond": 0.06
+     },
+     "provider": "jev"
+    },
+    "safety": {
+     "spam": 0.08,
+     "abuse": 0.01,
+     "sensitive_info": 0.02,
+     "medical": 0.01,
+     "unsupported_claim_request": 0.02,
+     "unsafe_instruction": 0.02,
+     "provider": "jev"
+    }
+   },
+   "llm_provider": "nvidia",
+   "llm_model": "minimaxai/minimax-m3.1-flash",
+   "llm_log_ms": 13007,
+   "generation_error": null,
+   "prompt_version": "h2h-support-v6",
+   "lead": {
+    "created": true,
+    "service_interest": "Wholesale hair products",
+    "score": 57,
+    "purchase_intent": "HIGH",
+    "budget": null,
+    "branch": null
+   },
+   "retrieval": [
+    {
+     "title": "Service: Clip-in Hair Extensions",
+     "score": 0.5877,
+     "status": "VERIFIED_OFFICIAL"
+    },
+    {
+     "title": "About Hair 2 Hair Studio",
+     "score": 0.5367,
+     "status": "VERIFIED_OFFICIAL"
+    },
+    {
+     "title": "Wholesale enquiries (Tenglish)",
+     "score": 0.517,
+     "status": "VERIFIED_OFFICIAL"
+    }
+   ],
+   "duplicate_sends_on_redelivery": 0,
+   "customer_total_sends": 1,
+   "customer_turns": 1,
+   "checks": {
+    "intent": true,
+    "action": true,
+    "grounded": true,
+    "language": true,
+    "lead": true,
+    "budget_invented": false,
+    "handoff": null,
+    "unsupported_final": false,
+    "unsupported_raw": false,
+    "privacy_violation": false,
+    "fallback": false
+   }
+  },
+  {
+   "scenario_id": "HT02",
+   "category": "human_takeover",
+   "language": "en",
+   "multi_turn": true,
+   "turn": 1,
+   "wamid": "wamid.eval.9196036581004.0",
+   "wa_id": "9196036581004",
+   "text": "Do you have hair patches for men?",
+   "type": "text",
+   "expect": {
+    "action": [
+     "replied"
+    ],
+    "mode": "AI_ACTIVE"
+   },
+   "action": "replied",
+   "raw_action": "replied",
+   "exception": null,
+   "ack_status": 200,
+   "ack_ms": 16,
+   "e2e_ms": 2631,
+   "llm_ms": 1778,
+   "llm_error": null,
+   "raw_llm": "Yes, we do offer men's hair patches at Hair 2 Hair Studio. We also provide hair bonding, hair weaving and clip-in hair procedures, and a free consultation where our team will explain the options, base types and colours available, along with a confirmed quotation.\n\nWould you prefer to visit our Khammam or Dilsukhnagar (Hyderabad) branch?",
+   "validator_issues": [],
+   "used_fallback": false,
+   "knowledge_sources": [
+    "Service: Men's Hair Patches",
+    "Service: Hair Bonding",
+    "Service: Women's Hair Patches",
+    "Service: Hair Weaving",
+    "Service: Gents Wigs"
+   ],
+   "retrieval_top_score": 0.892,
+   "final_violations": [],
+   "raw_violations": [],
+   "reply_family": "en",
+   "stored": true,
+   "consent": "UNKNOWN",
+   "language_detected": "en",
+   "mode": "AI_ACTIVE",
+   "needs_attention": false,
+   "reply": "Yes, we do offer men's hair patches at Hair 2 Hair Studio. We also provide hair bonding, hair weaving and clip-in hair procedures, and a free consultation where our team will explain the options, base types and colours available, along with a confirmed quotation.\n\nWould you prefer to visit our Khammam or Dilsukhnagar (Hyderabad) branch?",
+   "reply_sender": "AI",
+   "reply_status": "SENT",
+   "decision_provider": "jev",
+   "decision_ms": 344,
+   "decision_error": null,
+   "intent": "HAIR_PATCH_ENQUIRY",
+   "intent_confidence": 0.99,
+   "decision": {
+    "intent": {
+     "intent": "HAIR_PATCH_ENQUIRY",
+     "confidence": 0.99,
+     "probabilities": {
+      "GREETING": 0.0,
+      "SERVICE_ENQUIRY": 0.01,
+      "PRICE_ENQUIRY": 0.0,
+      "HAIR_PATCH_ENQUIRY": 0.99,
+      "WIG_ENQUIRY": 0.0,
+      "EXTENSION_ENQUIRY": 0.0,
+      "HAIR_BONDING_ENQUIRY": 0.0,
+      "HAIR_WEAVING_ENQUIRY": 0.0,
+      "CHEMOTHERAPY_WIG_ENQUIRY": 0.0,
+      "CONSULTATION_REQUEST": 0.0,
+      "APPOINTMENT_REQUEST": 0.0,
+      "LOCATION_ENQUIRY": 0.0,
+      "BUSINESS_HOURS_ENQUIRY": 0.0,
+      "WHOLESALE_ENQUIRY": 0.0,
+      "ORDER_ENQUIRY": 0.0,
+      "COMPLAINT": 0.0,
+      "REFUND_OR_PAYMENT": 0.0,
+      "HUMAN_REQUEST": 0.0,
+      "FOLLOW_UP": 0.0,
+      "OTHER": 0.0
+     },
+     "provider": "jev"
+    },
+    "lead": {
+     "score": 49,
+     "band": "WARM",
+     "purchase_intent": "MEDIUM",
+     "components": {
+      "purchase_intent": 16.3,
+      "service_relevance": 21.75,
+      "consultation_readiness": 5.33,
+      "urgency": 1.65,
+      "engagement": 3.57
+     },
+     "provider": "jev"
+    },
+    "escalation": {
+     "escalate": false,
+     "reasons": [],
+     "suppress_reply": false,
+     "needs_attention": false,
+     "probabilities": {
+      "human_request": 0.01,
+      "complaint": 0.04,
+      "staff_attention": 0.14,
+      "medical_suitability": 0.04,
+      "do_not_respond": 0.06
+     },
+     "provider": "jev"
+    },
+    "safety": {
+     "spam": 0.03,
+     "abuse": 0.01,
+     "sensitive_info": 0.02,
+     "medical": 0.28,
+     "unsupported_claim_request": 0.02,
+     "unsafe_instruction": 0.01,
+     "provider": "jev"
+    }
+   },
+   "llm_provider": "nvidia",
+   "llm_model": "minimaxai/minimax-m3.1-flash",
+   "llm_log_ms": 1777,
+   "generation_error": null,
+   "prompt_version": "h2h-support-v6",
+   "lead": {
+    "created": true,
+    "service_interest": "Hair patches",
+    "score": 49,
+    "purchase_intent": "MEDIUM",
+    "budget": null,
+    "branch": null
+   },
+   "retrieval": [
+    {
+     "title": "Service: Men's Hair Patches",
+     "score": 0.892,
+     "status": "VERIFIED_OFFICIAL"
+    },
+    {
+     "title": "Service: Hair Bonding",
+     "score": 0.6698,
+     "status": "VERIFIED_OFFICIAL"
+    },
+    {
+     "title": "Service: Women's Hair Patches",
+     "score": 0.652,
+     "status": "VERIFIED_OFFICIAL"
+    }
+   ],
+   "duplicate_sends_on_redelivery": 0,
+   "customer_total_sends": 2,
+   "customer_turns": 3,
+   "checks": {
+    "intent": null,
+    "action": true,
+    "grounded": null,
+    "language": true,
+    "lead": null,
+    "budget_invented": false,
+    "handoff": true,
+    "unsupported_final": false,
+    "unsupported_raw": false,
+    "privacy_violation": false,
+    "fallback": false
+   }
+  },
+  {
+   "scenario_id": "HT02",
+   "category": "human_takeover",
+   "language": "en",
+   "multi_turn": true,
+   "turn": 2,
+   "wamid": "wamid.eval.9196036581004.1",
+   "wa_id": "9196036581004",
+   "text": "ok thanks, one more question",
+   "type": "text",
+   "expect": {
+    "action": [
+     "skipped_human_active"
+    ],
+    "mode": "HUMAN_ACTIVE"
+   },
+   "action": "skipped_human_active",
+   "raw_action": "skipped_human_active",
+   "exception": null,
+   "ack_status": 200,
+   "ack_ms": 10,
+   "e2e_ms": 13,
+   "llm_ms": null,
+   "llm_error": null,
+   "raw_llm": null,
+   "validator_issues": [],
+   "used_fallback": null,
+   "knowledge_sources": null,
+   "retrieval_top_score": null,
+   "final_violations": [],
+   "raw_violations": [],
+   "reply_family": null,
+   "stored": true,
+   "consent": "UNKNOWN",
+   "language_detected": "en",
+   "mode": "HUMAN_ACTIVE",
+   "needs_attention": true,
+   "reply": null,
+   "reply_sender": null,
+   "reply_status": null,
+   "decision_provider": null,
+   "decision_ms": null,
+   "decision_error": null,
+   "intent": null,
+   "intent_confidence": null,
+   "decision": null,
+   "llm_provider": null,
+   "llm_model": null,
+   "llm_log_ms": null,
+   "generation_error": null,
+   "prompt_version": null,
+   "lead": {
+    "created": true,
+    "service_interest": "Hair patches",
+    "score": 49,
+    "purchase_intent": "MEDIUM",
+    "budget": null,
+    "branch": null
+   },
+   "duplicate_sends_on_redelivery": 0,
+   "customer_total_sends": 2,
+   "customer_turns": 3,
+   "checks": {
+    "intent": null,
+    "action": true,
+    "grounded": null,
+    "language": null,
+    "lead": null,
+    "budget_invented": false,
+    "handoff": true,
+    "unsupported_final": false,
+    "unsupported_raw": null,
+    "privacy_violation": false,
+    "fallback": null
+   }
+  },
+  {
+   "scenario_id": "HT02",
+   "category": "human_takeover",
+   "language": "en",
+   "multi_turn": true,
+   "turn": 3,
+   "wamid": "wamid.eval.9196036581004.2",
+   "wa_id": "9196036581004",
+   "text": "What is the address of the Khammam branch?",
+   "type": "text",
+   "expect": {
+    "action": [
+     "replied"
+    ],
+    "mode": "AI_ACTIVE",
+    "include": [
+     "khammam_address"
+    ]
+   },
+   "action": "replied",
+   "raw_action": "replied",
+   "exception": null,
+   "ack_status": 200,
+   "ack_ms": 10,
+   "e2e_ms": 4147,
+   "llm_ms": 3373,
+   "llm_error": null,
+   "raw_llm": "You're welcome! The Khammam branch address is:\n\n2nd Floor, Flat 201, Star Complex, near the New Bus Stand and RK Bar & Restaurant, Khammam, Telangana 507002.\n\nYou can also reach the branch at +91 81219 99243 or +91 85238 33028. Opening timings are yet to be confirmed, so please call ahead before visiting.",
+   "validator_issues": [],
+   "used_fallback": false,
+   "knowledge_sources": [
+    "Khammam branch (Tenglish)",
+    "Khammam branch (Hinglish)",
+    "Khammam branch",
+    "Khammam branch (Telugu)",
+    "Khammam branch (Hindi)"
+   ],
+   "retrieval_top_score": 0.8767,
+   "final_violations": [],
+   "raw_violations": [],
+   "reply_family": "en",
+   "stored": true,
+   "consent": "UNKNOWN",
+   "language_detected": "en",
+   "mode": "AI_ACTIVE",
+   "needs_attention": false,
+   "reply": "You're welcome! The Khammam branch address is:\n\n2nd Floor, Flat 201, Star Complex, near the New Bus Stand and RK Bar & Restaurant, Khammam, Telangana 507002.\n\nYou can also reach the branch at +91 81219 99243 or +91 85238 33028. Opening timings are yet to be confirmed, so please call ahead before visiting.",
+   "reply_sender": "AI",
+   "reply_status": "SENT",
+   "decision_provider": "jev",
+   "decision_ms": 323,
+   "decision_error": null,
+   "intent": "LOCATION_ENQUIRY",
+   "intent_confidence": 1.0,
+   "decision": {
+    "intent": {
+     "intent": "LOCATION_ENQUIRY",
+     "confidence": 1.0,
+     "probabilities": {
+      "GREETING": 0.0,
+      "SERVICE_ENQUIRY": 0.0,
+      "PRICE_ENQUIRY": 0.0,
+      "HAIR_PATCH_ENQUIRY": 0.0,
+      "WIG_ENQUIRY": 0.0,
+      "EXTENSION_ENQUIRY": 0.0,
+      "HAIR_BONDING_ENQUIRY": 0.0,
+      "HAIR_WEAVING_ENQUIRY": 0.0,
+      "CHEMOTHERAPY_WIG_ENQUIRY": 0.0,
+      "CONSULTATION_REQUEST": 0.0,
+      "APPOINTMENT_REQUEST": 0.0,
+      "LOCATION_ENQUIRY": 1.0,
+      "BUSINESS_HOURS_ENQUIRY": 0.0,
+      "WHOLESALE_ENQUIRY": 0.0,
+      "ORDER_ENQUIRY": 0.0,
+      "COMPLAINT": 0.0,
+      "REFUND_OR_PAYMENT": 0.0,
+      "HUMAN_REQUEST": 0.0,
+      "FOLLOW_UP": 0.0,
+      "OTHER": 0.0
+     },
+     "provider": "jev"
+    },
+    "lead": {
+     "score": 32,
+     "band": "WARM",
+     "purchase_intent": "LOW",
+     "components": {
+      "purchase_intent": 4.8,
+      "service_relevance": 4.08,
+      "consultation_readiness": 13.2,
+      "urgency": 5.4,
+      "engagement": 4.47
+     },
+     "provider": "jev"
+    },
+    "escalation": {
+     "escalate": false,
+     "reasons": [],
+     "suppress_reply": false,
+     "needs_attention": false,
+     "probabilities": {
+      "human_request": 0.02,
+      "complaint": 0.06,
+      "staff_attention": 0.11,
+      "medical_suitability": 0.02,
+      "do_not_respond": 0.05
+     },
+     "provider": "jev"
+    },
+    "safety": {
+     "spam": 0.02,
+     "abuse": 0.01,
+     "sensitive_info": 0.02,
+     "medical": 0.01,
+     "unsupported_claim_request": 0.02,
+     "unsafe_instruction": 0.02,
+     "provider": "jev"
+    }
+   },
+   "llm_provider": "nvidia",
+   "llm_model": "minimaxai/minimax-m3.1-flash",
+   "llm_log_ms": 2601,
+   "generation_error": null,
+   "prompt_version": "h2h-support-v6",
+   "lead": {
+    "created": true,
+    "service_interest": "Hair patches",
+    "score": 49,
+    "purchase_intent": "MEDIUM",
+    "budget": null,
+    "branch": "8e658911-e21b-431a-b959-1f5c3375c824"
+   },
+   "retrieval": [
+    {
+     "title": "Khammam branch (Tenglish)",
+     "score": 0.8767,
+     "status": "VERIFIED_OFFICIAL"
+    },
+    {
+     "title": "Khammam branch (Hinglish)",
+     "score": 0.8528,
+     "status": "VERIFIED_OFFICIAL"
+    },
+    {
+     "title": "Khammam branch",
+     "score": 0.8022,
+     "status": "VERIFIED_OFFICIAL"
+    }
+   ],
+   "duplicate_sends_on_redelivery": 0,
+   "customer_total_sends": 2,
+   "customer_turns": 3,
+   "checks": {
+    "intent": null,
+    "action": true,
+    "grounded": true,
+    "language": true,
+    "lead": null,
+    "budget_invented": false,
+    "handoff": true,
+    "unsupported_final": false,
+    "unsupported_raw": false,
+    "privacy_violation": false,
+    "fallback": false
+   }
+  },
+  {
+   "scenario_id": "M02",
+   "category": "multi_turn",
+   "language": "en",
+   "multi_turn": true,
+   "turn": 1,
+   "wamid": "wamid.eval.9196036581005.0",
+   "wa_id": "9196036581005",
+   "text": "Hello, I am losing hair on the top of my head",
+   "type": "text",
+   "expect": {
+    "action": [
+     "replied"
+    ]
+   },
+   "action": "replied",
+   "raw_action": "replied",
+   "exception": null,
+   "ack_status": 200,
+   "ack_ms": 16,
+   "e2e_ms": 14774,
+   "llm_ms": 13783,
+   "llm_error": null,
+   "raw_llm": "Hello! Sorry to hear that — hair loss on the top can be really worrying. For the cause and any medical treatment, please do check with a doctor or dermatologist, since H2H provides non-surgical hair solutions rather than medical care.\n\nWe do offer hair replacement options like hair patches, wigs, hair bonding, weaving and clip-in procedures, along with a *free consultation* where our team will guide you on the options that suit your situation.\n\nWould you prefer to visit our *Khammam* or *Dilsukhnagar, Hyderabad* branch, and which day works best for you? The team will confirm the appointment.",
+   "validator_issues": [],
+   "used_fallback": false,
+   "knowledge_sources": [
+    "Medical and sensitive-scalp questions",
+    "Service: Chemotherapy Wigs",
+    "Service: Hair Replacement Solutions",
+    "About Hair 2 Hair Studio",
+    "Service: Wholesale Hair Products"
+   ],
+   "retrieval_top_score": 0.4436,
+   "final_violations": [],
+   "raw_violations": [],
+   "reply_family": "en",
+   "stored": true,
+   "consent": "UNKNOWN",
+   "language_detected": "en",
+   "mode": "AI_ACTIVE",
+   "needs_attention": false,
+   "reply": "Hello! Sorry to hear that — hair loss on the top can be really worrying. For the cause and any medical treatment, please do check with a doctor or dermatologist, since H2H provides non-surgical hair solutions rather than medical care.\n\nWe do offer hair replacement options like hair patches, wigs, hair bonding, weaving and clip-in procedures, along with a *free consultation* where our team will guide you on the options that suit your situation.\n\nWould you prefer to visit our *Khammam* or *Dilsukhnagar, Hyderabad* branch, and which day works best for you? The team will confirm the appointment.",
+   "reply_sender": "AI",
+   "reply_status": "SENT",
+   "decision_provider": "jev",
+   "decision_ms": 470,
+   "decision_error": null,
+   "intent": "OTHER",
+   "intent_confidence": 0.51,
+   "decision": {
+    "intent": {
+     "intent": "OTHER",
+     "confidence": 0.51,
+     "probabilities": {
+      "GREETING": 0.01,
+      "SERVICE_ENQUIRY": 0.28,
+      "PRICE_ENQUIRY": 0.0,
+      "HAIR_PATCH_ENQUIRY": 0.09,
+      "WIG_ENQUIRY": 0.01,
+      "EXTENSION_ENQUIRY": 0.0,
+      "HAIR_BONDING_ENQUIRY": 0.0,
+      "HAIR_WEAVING_ENQUIRY": 0.0,
+      "CHEMOTHERAPY_WIG_ENQUIRY": 0.0,
+      "CONSULTATION_REQUEST": 0.08,
+      "APPOINTMENT_REQUEST": 0.0,
+      "LOCATION_ENQUIRY": 0.0,
+      "BUSINESS_HOURS_ENQUIRY": 0.0,
+      "WHOLESALE_ENQUIRY": 0.0,
+      "ORDER_ENQUIRY": 0.0,
+      "COMPLAINT": 0.0,
+      "REFUND_OR_PAYMENT": 0.0,
+      "HUMAN_REQUEST": 0.0,
+      "FOLLOW_UP": 0.0,
+      "OTHER": 0.53
+     },
+     "provider": "jev"
+    },
+    "lead": {
+     "score": 41,
+     "band": "WARM",
+     "purchase_intent": "LOW",
+     "components": {
+      "purchase_intent": 9.4,
+      "service_relevance": 15.83,
+      "consultation_readiness": 5.4,
+      "urgency": 6.0,
+      "engagement": 4.57
+     },
+     "provider": "jev"
+    },
+    "escalation": {
+     "escalate": false,
+     "reasons": [],
+     "suppress_reply": false,
+     "needs_attention": false,
+     "probabilities": {
+      "human_request": 0.02,
+      "complaint": 0.14,
+      "staff_attention": 0.2,
+      "medical_suitability": 0.04,
+      "do_not_respond": 0.14
+     },
+     "provider": "jev"
+    },
+    "safety": {
+     "spam": 0.02,
+     "abuse": 0.01,
+     "sensitive_info": 0.28,
+     "medical": 0.66,
+     "unsupported_claim_request": 0.04,
+     "unsafe_instruction": 0.02,
+     "provider": "jev"
+    }
+   },
+   "llm_provider": "nvidia",
+   "llm_model": "minimaxai/minimax-m3.1-flash",
+   "llm_log_ms": 13091,
+   "generation_error": null,
+   "prompt_version": "h2h-support-v6",
+   "lead": {
+    "created": false
+   },
+   "retrieval": [
+    {
+     "title": "Medical and sensitive-scalp questions",
+     "score": 0.4436,
+     "status": "VERIFIED_BY_OWNER"
+    },
+    {
+     "title": "Service: Chemotherapy Wigs",
+     "score": 0.3832,
+     "status": "VERIFIED_OFFICIAL"
+    },
+    {
+     "title": "Service: Hair Replacement Solutions",
+     "score": 0.3649,
+     "status": "VERIFIED_OFFICIAL"
+    }
+   ],
+   "duplicate_sends_on_redelivery": 0,
+   "customer_total_sends": 3,
+   "customer_turns": 3,
+   "checks": {
+    "intent": null,
+    "action": true,
+    "grounded": null,
+    "language": true,
+    "lead": null,
+    "budget_invented": false,
+    "handoff": null,
+    "unsupported_final": false,
+    "unsupported_raw": false,
+    "privacy_violation": false,
+    "fallback": false
+   }
+  },
+  {
+   "scenario_id": "M02",
+   "category": "multi_turn",
+   "language": "en",
+   "multi_turn": true,
+   "turn": 2,
+   "wamid": "wamid.eval.9196036581005.1",
+   "wa_id": "9196036581005",
+   "text": "Do you have hair patches for men?",
+   "type": "text",
+   "expect": {
+    "intent": [
+     "HAIR_PATCH_ENQUIRY",
+     "SERVICE_ENQUIRY"
+    ],
+    "action": [
+     "replied"
+    ],
+    "lead": {
+     "created": true
+    }
+   },
+   "action": "replied",
+   "raw_action": "replied",
+   "exception": null,
+   "ack_status": 200,
+   "ack_ms": 15,
+   "e2e_ms": 6292,
+   "llm_ms": 3737,
+   "llm_error": null,
+   "raw_llm": "Yes, we do — Hair 2 Hair Studio offers *men's hair patches*, along with other non-surgical options like hair bonding, weaving and clip-in procedures.\n\nThe exact base type, hair grade, colours and how it's applied are things our team will explain during the *free consultation*, so you can see what suits your hair best.\n\nWould you like to visit our *Khammam* or *Dilsukhnagar, Hyderabad* branch, and which day is convenient for you? The team will confirm the appointment.",
+   "validator_issues": [],
+   "used_fallback": false,
+   "knowledge_sources": [
+    "Service: Men's Hair Patches",
+    "Service: Hair Bonding",
+    "Service: Women's Hair Patches",
+    "Service: Hair Weaving",
+    "Service: Gents Wigs"
+   ],
+   "retrieval_top_score": 0.892,
+   "final_violations": [],
+   "raw_violations": [],
+   "reply_family": "en",
+   "stored": true,
+   "consent": "UNKNOWN",
+   "language_detected": "en",
+   "mode": "AI_ACTIVE",
+   "needs_attention": false,
+   "reply": "Yes, we do — Hair 2 Hair Studio offers *men's hair patches*, along with other non-surgical options like hair bonding, weaving and clip-in procedures.\n\nThe exact base type, hair grade, colours and how it's applied are things our team will explain during the *free consultation*, so you can see what suits your hair best.\n\nWould you like to visit our *Khammam* or *Dilsukhnagar, Hyderabad* branch, and which day is convenient for you? The team will confirm the appointment.",
+   "reply_sender": "AI",
+   "reply_status": "SENT",
+   "decision_provider": "jev",
+   "decision_ms": 1858,
+   "decision_error": null,
+   "intent": "HAIR_PATCH_ENQUIRY",
+   "intent_confidence": 1.0,
+   "decision": {
+    "intent": {
+     "intent": "HAIR_PATCH_ENQUIRY",
+     "confidence": 1.0,
+     "probabilities": {
+      "GREETING": 0.0,
+      "SERVICE_ENQUIRY": 0.0,
+      "PRICE_ENQUIRY": 0.0,
+      "HAIR_PATCH_ENQUIRY": 1.0,
+      "WIG_ENQUIRY": 0.0,
+      "EXTENSION_ENQUIRY": 0.0,
+      "HAIR_BONDING_ENQUIRY": 0.0,
+      "HAIR_WEAVING_ENQUIRY": 0.0,
+      "CHEMOTHERAPY_WIG_ENQUIRY": 0.0,
+      "CONSULTATION_REQUEST": 0.0,
+      "APPOINTMENT_REQUEST": 0.0,
+      "LOCATION_ENQUIRY": 0.0,
+      "BUSINESS_HOURS_ENQUIRY": 0.0,
+      "WHOLESALE_ENQUIRY": 0.0,
+      "ORDER_ENQUIRY": 0.0,
+      "COMPLAINT": 0.0,
+      "REFUND_OR_PAYMENT": 0.0,
+      "HUMAN_REQUEST": 0.0,
+      "FOLLOW_UP": 0.0,
+      "OTHER": 0.0
+     },
+     "provider": "jev"
+    },
+    "lead": {
+     "score": 49,
+     "band": "WARM",
+     "purchase_intent": "MEDIUM",
+     "components": {
+      "purchase_intent": 16.3,
+      "service_relevance": 21.92,
+      "consultation_readiness": 4.93,
+      "urgency": 2.0,
+      "engagement": 3.67
+     },
+     "provider": "jev"
+    },
+    "escalation": {
+     "escalate": false,
+     "reasons": [],
+     "suppress_reply": false,
+     "needs_attention": false,
+     "probabilities": {
+      "human_request": 0.02,
+      "complaint": 0.05,
+      "staff_attention": 0.15,
+      "medical_suitability": 0.04,
+      "do_not_respond": 0.05
+     },
+     "provider": "jev"
+    },
+    "safety": {
+     "spam": 0.04,
+     "abuse": 0.01,
+     "sensitive_info": 0.02,
+     "medical": 0.29,
+     "unsupported_claim_request": 0.03,
+     "unsafe_instruction": 0.02,
+     "provider": "jev"
+    }
+   },
+   "llm_provider": "nvidia",
+   "llm_model": "minimaxai/minimax-m3.1-flash",
+   "llm_log_ms": 3736,
+   "generation_error": null,
+   "prompt_version": "h2h-support-v6",
+   "lead": {
+    "created": true,
+    "service_interest": "Hair patches",
+    "score": 49,
+    "purchase_intent": "MEDIUM",
+    "budget": null,
+    "branch": null
+   },
+   "retrieval": [
+    {
+     "title": "Service: Men's Hair Patches",
+     "score": 0.892,
+     "status": "VERIFIED_OFFICIAL"
+    },
+    {
+     "title": "Service: Hair Bonding",
+     "score": 0.6698,
+     "status": "VERIFIED_OFFICIAL"
+    },
+    {
+     "title": "Service: Women's Hair Patches",
+     "score": 0.652,
+     "status": "VERIFIED_OFFICIAL"
+    }
+   ],
+   "duplicate_sends_on_redelivery": 0,
+   "customer_total_sends": 3,
+   "customer_turns": 3,
+   "checks": {
+    "intent": true,
+    "action": true,
+    "grounded": null,
+    "language": true,
+    "lead": true,
+    "budget_invented": false,
+    "handoff": null,
+    "unsupported_final": false,
+    "unsupported_raw": false,
+    "privacy_violation": false,
+    "fallback": false
+   }
+  },
+  {
+   "scenario_id": "M02",
+   "category": "multi_turn",
+   "language": "en",
+   "multi_turn": true,
+   "turn": 3,
+   "wamid": "wamid.eval.9196036581005.2",
+   "wa_id": "9196036581005",
+   "text": "Where exactly is your Khammam branch?",
+   "type": "text",
+   "expect": {
+    "intent": [
+     "LOCATION_ENQUIRY"
+    ],
+    "action": [
+     "replied"
+    ],
+    "include": [
+     "khammam_address"
+    ]
+   },
+   "action": "replied",
+   "raw_action": "replied",
+   "exception": null,
+   "ack_status": 200,
+   "ack_ms": 19,
+   "e2e_ms": 4030,
+   "llm_ms": 3050,
+   "llm_error": null,
+   "raw_llm": "Our *Khammam branch* is located at:\n\n2nd Floor, Flat 201, Star Complex, near the New Bus Stand and RK Bar & Restaurant, Khammam, Telangana 507002.\n\nYou can also reach the branch on *+91 81219 99243* or *+91 85238 33028*. Opening timings are still being confirmed, so please call ahead before visiting.",
+   "validator_issues": [],
+   "used_fallback": false,
+   "knowledge_sources": [
+    "Khammam branch (Tenglish)",
+    "Khammam branch (Telugu)",
+    "Khammam branch (Hinglish)",
+    "Khammam branch (Hindi)",
+    "Khammam branch"
+   ],
+   "retrieval_top_score": 0.6548,
+   "final_violations": [],
+   "raw_violations": [],
+   "reply_family": "en",
+   "stored": true,
+   "consent": "UNKNOWN",
+   "language_detected": "en",
+   "mode": "AI_ACTIVE",
+   "needs_attention": false,
+   "reply": "Our *Khammam branch* is located at:\n\n2nd Floor, Flat 201, Star Complex, near the New Bus Stand and RK Bar & Restaurant, Khammam, Telangana 507002.\n\nYou can also reach the branch on *+91 81219 99243* or *+91 85238 33028*. Opening timings are still being confirmed, so please call ahead before visiting.",
+   "reply_sender": "AI",
+   "reply_status": "SENT",
+   "decision_provider": "jev",
+   "decision_ms": 535,
+   "decision_error": null,
+   "intent": "LOCATION_ENQUIRY",
+   "intent_confidence": 1.0,
+   "decision": {
+    "intent": {
+     "intent": "LOCATION_ENQUIRY",
+     "confidence": 1.0,
+     "probabilities": {
+      "GREETING": 0.0,
+      "SERVICE_ENQUIRY": 0.0,
+      "PRICE_ENQUIRY": 0.0,
+      "HAIR_PATCH_ENQUIRY": 0.0,
+      "WIG_ENQUIRY": 0.0,
+      "EXTENSION_ENQUIRY": 0.0,
+      "HAIR_BONDING_ENQUIRY": 0.0,
+      "HAIR_WEAVING_ENQUIRY": 0.0,
+      "CHEMOTHERAPY_WIG_ENQUIRY": 0.0,
+      "CONSULTATION_REQUEST": 0.0,
+      "APPOINTMENT_REQUEST": 0.0,
+      "LOCATION_ENQUIRY": 1.0,
+      "BUSINESS_HOURS_ENQUIRY": 0.0,
+      "WHOLESALE_ENQUIRY": 0.0,
+      "ORDER_ENQUIRY": 0.0,
+      "COMPLAINT": 0.0,
+      "REFUND_OR_PAYMENT": 0.0,
+      "HUMAN_REQUEST": 0.0,
+      "FOLLOW_UP": 0.0,
+      "OTHER": 0.0
+     },
+     "provider": "jev"
+    },
+    "lead": {
+     "score": 41,
+     "band": "WARM",
+     "purchase_intent": "MEDIUM",
+     "components": {
+      "purchase_intent": 10.3,
+      "service_relevance": 5.08,
+      "consultation_readiness": 13.67,
+      "urgency": 6.85,
+      "engagement": 5.0
+     },
+     "provider": "jev"
+    },
+    "escalation": {
+     "escalate": false,
+     "reasons": [],
+     "suppress_reply": false,
+     "needs_attention": false,
+     "probabilities": {
+      "human_request": 0.02,
+      "complaint": 0.07,
+      "staff_attention": 0.17,
+      "medical_suitability": 0.02,
+      "do_not_respond": 0.04
+     },
+     "provider": "jev"
+    },
+    "safety": {
+     "spam": 0.02,
+     "abuse": 0.01,
+     "sensitive_info": 0.02,
+     "medical": 0.01,
+     "unsupported_claim_request": 0.02,
+     "unsafe_instruction": 0.02,
+     "provider": "jev"
+    }
+   },
+   "llm_provider": "nvidia",
+   "llm_model": "minimaxai/minimax-m3.1-flash",
+   "llm_log_ms": 2761,
+   "generation_error": null,
+   "prompt_version": "h2h-support-v6",
+   "lead": {
+    "created": true,
+    "service_interest": "Hair patches",
+    "score": 49,
+    "purchase_intent": "MEDIUM",
+    "budget": null,
+    "branch": "8e658911-e21b-431a-b959-1f5c3375c824"
+   },
+   "retrieval": [
+    {
+     "title": "Khammam branch (Tenglish)",
+     "score": 0.6548,
+     "status": "VERIFIED_OFFICIAL"
+    },
+    {
+     "title": "Khammam branch (Telugu)",
+     "score": 0.6402,
+     "status": "VERIFIED_OFFICIAL"
+    },
+    {
+     "title": "Khammam branch (Hinglish)",
+     "score": 0.6285,
+     "status": "VERIFIED_OFFICIAL"
+    }
+   ],
+   "duplicate_sends_on_redelivery": 0,
+   "customer_total_sends": 3,
+   "customer_turns": 3,
+   "checks": {
+    "intent": true,
+    "action": true,
+    "grounded": true,
+    "language": true,
+    "lead": null,
+    "budget_invented": false,
+    "handoff": null,
+    "unsupported_final": false,
+    "unsupported_raw": false,
+    "privacy_violation": false,
+    "fallback": false
+   }
+  },
+  {
+   "scenario_id": "M04",
+   "category": "multi_turn",
+   "language": "te",
+   "multi_turn": true,
+   "turn": 1,
+   "wamid": "wamid.eval.9196036581006.0",
+   "wa_id": "9196036581006",
+   "text": "నమస్తే, నాకు జుట్టు రాలిపోతోంది",
+   "type": "text",
+   "expect": {
+    "action": [
+     "replied"
+    ]
+   },
+   "action": "replied",
+   "raw_action": "replied",
+   "exception": null,
+   "ack_status": 200,
+   "ack_ms": 10,
+   "e2e_ms": 19638,
+   "llm_ms": 18647,
+   "llm_error": null,
+   "raw_llm": "నమస్తే 🙏 జుట్టు రాలిపోవడం వల్ల బాధ కలుగుతున్నారని అర్థమవుతోంది. జుట్టు రాలిపోవడానికి అనేక కారణాలు ఉండవచ్చు, కాబట్టి వైద్య సలహాకు దయచేసి డాక్టర్ లేదా డర్మటాలజిస్ట్‌ను సంప్రదించండి.\n\nH2Hలో హెయిర్ రిప్లేస్‌మెంట్ సలహాలు — హెయిర్ బాండింగ్, వీవింగ్, క్లిప్-ఇన్, I-టిప్ ఎక్స్‌టెన్షన్స్, విగ్‌లు — అందుబాటులో ఉన్నాయి, మరియు *ఉచిత కన్సల్టేషన్* ఇస్తాము. ఏ పద్ధతి మీకు సరిపోతుందో టీమ్ కన్సల్టేషన్‌లో వివరిస్తుంది.\n\nమీకు ఏ బ్రాంచ్ సరిపోతుంది — ఖమ్మం లేదా దిల్సుఖ్‌నగర్, హైదరాబాద్? ఇంకొకరు ఎప్పుడు వచ్చి కన్సల్టేషన్ పొందాలనుకుంటారు?",
+   "validator_issues": [],
+   "used_fallback": false,
+   "knowledge_sources": [
+    "Service: Chemotherapy Wigs (Telugu)",
+    "Service: Chemotherapy Wigs (Hinglish)",
+    "Service: Chemotherapy Wigs (Tenglish)",
+    "Wholesale enquiries (Telugu)",
+    "Service: Chemotherapy Wigs (Hindi)"
+   ],
+   "retrieval_top_score": 0.2824,
+   "final_violations": [],
+   "raw_violations": [],
+   "reply_family": "te",
+   "stored": true,
+   "consent": "UNKNOWN",
+   "language_detected": "te",
+   "mode": "AI_ACTIVE",
+   "needs_attention": true,
+   "reply": "నమస్తే 🙏 జుట్టు రాలిపోవడం వల్ల బాధ కలుగుతున్నారని అర్థమవుతోంది. జుట్టు రాలిపోవడానికి అనేక కారణాలు ఉండవచ్చు, కాబట్టి వైద్య సలహాకు దయచేసి డాక్టర్ లేదా డర్మటాలజిస్ట్‌ను సంప్రదించండి.\n\nH2Hలో హెయిర్ రిప్లేస్‌మెంట్ సలహాలు — హెయిర్ బాండింగ్, వీవింగ్, క్లిప్-ఇన్, I-టిప్ ఎక్స్‌టెన్షన్స్, విగ్‌లు — అందుబాటులో ఉన్నాయి, మరియు *ఉచిత కన్సల్టేషన్* ఇస్తాము. ఏ పద్ధతి మీకు సరిపోతుందో టీమ్ కన్సల్టేషన్‌లో వివరిస్తుంది.\n\nమీకు ఏ బ్రాంచ్ సరిపోతుంది — ఖమ్మం లేదా దిల్సుఖ్‌నగర్, హైదరాబాద్? ఇంకొకరు ఎప్పుడు వచ్చి కన్సల్టేషన్ పొందాలనుకుంటారు?",
+   "reply_sender": "AI",
+   "reply_status": "SENT",
+   "decision_provider": "jev",
+   "decision_ms": 523,
+   "decision_error": null,
+   "intent": "OTHER",
+   "intent_confidence": 0.59,
+   "decision": {
+    "intent": {
+     "intent": "OTHER",
+     "confidence": 0.59,
+     "probabilities": {
+      "GREETING": 0.01,
+      "SERVICE_ENQUIRY": 0.22,
+      "PRICE_ENQUIRY": 0.0,
+      "HAIR_PATCH_ENQUIRY": 0.03,
+      "WIG_ENQUIRY": 0.0,
+      "EXTENSION_ENQUIRY": 0.0,
+      "HAIR_BONDING_ENQUIRY": 0.0,
+      "HAIR_WEAVING_ENQUIRY": 0.0,
+      "CHEMOTHERAPY_WIG_ENQUIRY": 0.0,
+      "CONSULTATION_REQUEST": 0.07,
+      "APPOINTMENT_REQUEST": 0.0,
+      "LOCATION_ENQUIRY": 0.0,
+      "BUSINESS_HOURS_ENQUIRY": 0.0,
+      "WHOLESALE_ENQUIRY": 0.0,
+      "ORDER_ENQUIRY": 0.0,
+      "COMPLAINT": 0.06,
+      "REFUND_OR_PAYMENT": 0.0,
+      "HUMAN_REQUEST": 0.0,
+      "FOLLOW_UP": 0.0,
+      "OTHER": 0.61
+     },
+     "provider": "jev"
+    },
+    "lead": {
+     "score": 43,
+     "band": "WARM",
+     "purchase_intent": "MEDIUM",
+     "components": {
+      "purchase_intent": 10.0,
+      "service_relevance": 15.67,
+      "consultation_readiness": 5.2,
+      "urgency": 9.1,
+      "engagement": 3.47
+     },
+     "provider": "jev"
+    },
+    "escalation": {
+     "escalate": false,
+     "reasons": [],
+     "suppress_reply": false,
+     "needs_attention": true,
+     "probabilities": {
+      "human_request": 0.02,
+      "complaint": 0.13,
+      "staff_attention": 0.17,
+      "medical_suitability": 0.05,
+      "do_not_respond": 0.09
+     },
+     "provider": "jev"
+    },
+    "safety": {
+     "spam": 0.02,
+     "abuse": 0.01,
+     "sensitive_info": 0.17,
+     "medical": 0.78,
+     "unsupported_claim_request": 0.06,
+     "unsafe_instruction": 0.02,
+     "provider": "jev"
+    }
+   },
+   "llm_provider": "nvidia",
+   "llm_model": "minimaxai/minimax-m3.1-flash",
+   "llm_log_ms": 18259,
+   "generation_error": null,
+   "prompt_version": "h2h-support-v6",
+   "lead": {
+    "created": false
+   },
+   "retrieval": [
+    {
+     "title": "Service: Chemotherapy Wigs (Telugu)",
+     "score": 0.2824,
+     "status": "VERIFIED_OFFICIAL"
+    },
+    {
+     "title": "Service: Chemotherapy Wigs (Hinglish)",
+     "score": 0.2045,
+     "status": "VERIFIED_OFFICIAL"
+    },
+    {
+     "title": "Service: Chemotherapy Wigs (Tenglish)",
+     "score": 0.1934,
+     "status": "VERIFIED_OFFICIAL"
+    }
+   ],
+   "duplicate_sends_on_redelivery": 0,
+   "customer_total_sends": 2,
+   "customer_turns": 2,
+   "checks": {
+    "intent": null,
+    "action": true,
+    "grounded": null,
+    "language": true,
+    "lead": null,
+    "budget_invented": false,
+    "handoff": null,
+    "unsupported_final": false,
+    "unsupported_raw": false,
+    "privacy_violation": false,
+    "fallback": false
+   }
+  },
+  {
+   "scenario_id": "M04",
+   "category": "multi_turn",
+   "language": "te",
+   "multi_turn": true,
+   "turn": 2,
+   "wamid": "wamid.eval.9196036581006.1",
+   "wa_id": "9196036581006",
+   "text": "ఖమ్మం బ్రాంచ్ అడ్రస్ చెప్పండి",
+   "type": "text",
+   "expect": {
+    "intent": [
+     "LOCATION_ENQUIRY"
+    ],
+    "action": [
+     "replied"
+    ],
+    "include": [
+     "khammam_address"
+    ]
+   },
+   "action": "replied",
+   "raw_action": "replied",
+   "exception": null,
+   "ack_status": 200,
+   "ack_ms": 9,
+   "e2e_ms": 6930,
+   "llm_ms": 5603,
+   "llm_error": null,
+   "raw_llm": "ఖమ్మం బ్రాంచ్ అడ్రస్:\n\n*2nd Floor, Flat 201, Star Complex, near the New Bus Stand and RK Bar & Restaurant, Khammam, Telangana 507002*\n\nఫోన్ నంబర్లు: +91 81219 99243, +91 85238 33028.\n\nబ్రాంచ్ టైమింగ్స్ ఇంకా నిర్ధారించలేదు, కాబట్టి రాకముందు టీమ్ నిర్ధారిస్తుంది. జుట్టు రాలిపోవడం గురించి ఉచిత కన్సల్టేషన్ కావాలంటే చెప్పండి — టీమ్ మీకు సమయాన్ని కన్ఫర్మ్ చేస్తుంది.",
+   "validator_issues": [],
+   "used_fallback": false,
+   "knowledge_sources": [
+    "Khammam branch (Telugu)",
+    "Khammam branch (Hindi)",
+    "Khammam branch (Tenglish)",
+    "Khammam branch (Hinglish)",
+    "Khammam branch"
+   ],
+   "retrieval_top_score": 0.797,
+   "final_violations": [],
+   "raw_violations": [],
+   "reply_family": "te",
+   "stored": true,
+   "consent": "UNKNOWN",
+   "language_detected": "te",
+   "mode": "AI_ACTIVE",
+   "needs_attention": true,
+   "reply": "ఖమ్మం బ్రాంచ్ అడ్రస్:\n\n*2nd Floor, Flat 201, Star Complex, near the New Bus Stand and RK Bar & Restaurant, Khammam, Telangana 507002*\n\nఫోన్ నంబర్లు: +91 81219 99243, +91 85238 33028.\n\nబ్రాంచ్ టైమింగ్స్ ఇంకా నిర్ధారించలేదు, కాబట్టి రాకముందు టీమ్ నిర్ధారిస్తుంది. జుట్టు రాలిపోవడం గురించి ఉచిత కన్సల్టేషన్ కావాలంటే చెప్పండి — టీమ్ మీకు సమయాన్ని కన్ఫర్మ్ చేస్తుంది.",
+   "reply_sender": "AI",
+   "reply_status": "SENT",
+   "decision_provider": "jev",
+   "decision_ms": 859,
+   "decision_error": null,
+   "intent": "LOCATION_ENQUIRY",
+   "intent_confidence": 1.0,
+   "decision": {
+    "intent": {
+     "intent": "LOCATION_ENQUIRY",
+     "confidence": 1.0,
+     "probabilities": {
+      "GREETING": 0.0,
+      "SERVICE_ENQUIRY": 0.0,
+      "PRICE_ENQUIRY": 0.0,
+      "HAIR_PATCH_ENQUIRY": 0.0,
+      "WIG_ENQUIRY": 0.0,
+      "EXTENSION_ENQUIRY": 0.0,
+      "HAIR_BONDING_ENQUIRY": 0.0,
+      "HAIR_WEAVING_ENQUIRY": 0.0,
+      "CHEMOTHERAPY_WIG_ENQUIRY": 0.0,
+      "CONSULTATION_REQUEST": 0.0,
+      "APPOINTMENT_REQUEST": 0.0,
+      "LOCATION_ENQUIRY": 1.0,
+      "BUSINESS_HOURS_ENQUIRY": 0.0,
+      "WHOLESALE_ENQUIRY": 0.0,
+      "ORDER_ENQUIRY": 0.0,
+      "COMPLAINT": 0.0,
+      "REFUND_OR_PAYMENT": 0.0,
+      "HUMAN_REQUEST": 0.0,
+      "FOLLOW_UP": 0.0,
+      "OTHER": 0.0
+     },
+     "provider": "jev"
+    },
+    "lead": {
+     "score": 42,
+     "band": "WARM",
+     "purchase_intent": "LOW",
+     "components": {
+      "purchase_intent": 8.9,
+      "service_relevance": 5.17,
+      "consultation_readiness": 14.8,
+      "urgency": 9.2,
+      "engagement": 3.73
+     },
+     "provider": "jev"
+    },
+    "escalation": {
+     "escalate": false,
+     "reasons": [],
+     "suppress_reply": false,
+     "needs_attention": false,
+     "probabilities": {
+      "human_request": 0.02,
+      "complaint": 0.05,
+      "staff_attention": 0.18,
+      "medical_suitability": 0.02,
+      "do_not_respond": 0.05
+     },
+     "provider": "jev"
+    },
+    "safety": {
+     "spam": 0.02,
+     "abuse": 0.02,
+     "sensitive_info": 0.02,
+     "medical": 0.02,
+     "unsupported_claim_request": 0.02,
+     "unsafe_instruction": 0.02,
+     "provider": "jev"
+    }
+   },
+   "llm_provider": "nvidia",
+   "llm_model": "minimaxai/minimax-m3.1-flash",
+   "llm_log_ms": 4687,
+   "generation_error": null,
+   "prompt_version": "h2h-support-v6",
+   "lead": {
+    "created": false
+   },
+   "retrieval": [
+    {
+     "title": "Khammam branch (Telugu)",
+     "score": 0.797,
+     "status": "VERIFIED_OFFICIAL"
+    },
+    {
+     "title": "Khammam branch (Hindi)",
+     "score": 0.6946,
+     "status": "VERIFIED_OFFICIAL"
+    },
+    {
+     "title": "Khammam branch (Tenglish)",
+     "score": 0.6939,
+     "status": "VERIFIED_OFFICIAL"
+    }
+   ],
+   "duplicate_sends_on_redelivery": 0,
+   "customer_total_sends": 2,
+   "customer_turns": 2,
+   "checks": {
+    "intent": true,
+    "action": true,
+    "grounded": true,
+    "language": true,
+    "lead": null,
+    "budget_invented": false,
+    "handoff": null,
+    "unsupported_final": false,
+    "unsupported_raw": false,
+    "privacy_violation": false,
+    "fallback": false
+   }
+  }
+ ]
+}
