@@ -48,6 +48,7 @@ from app.services.ai.response_validator import (
     fallback_kind_for_intent,
     location_fallback,
     safe_message,
+    shorten_for_whatsapp,
     validate_reply,
 )
 from app.services.ai.settings_store import RuntimeSettings, load_runtime_settings
@@ -165,6 +166,10 @@ class AIOrchestrator:
         composed.issues = result.issues
         if result.ok:
             composed.text, composed.used_fallback = result.text, False
+        elif self.settings.always_reply and result.text:
+            # Always-reply mode: keep the AI's own answer (WhatsApp clean-up only); log the issues.
+            composed.text, composed.used_fallback = shorten_for_whatsapp(result.text), False
+            logger.info("validator_issues_ignored", extra={"issues": result.issues})
         else:
             metrics.inc("reply_blocked", {"reason": result.issues[0]})
             logger.warning("reply_blocked_by_validator", extra={"issues": result.issues})
@@ -202,6 +207,12 @@ class AIOrchestrator:
                       language: str, idempotency_key: str, event_id: uuid.UUID | None, rs: RuntimeSettings,
                       message_type: str = "text") -> OrchestrationResult:
         mode = AutomationMode(conversation.automation_mode)
+        always = self.settings.always_reply
+        if always and mode != AutomationMode.AI_ACTIVE:
+            # Always-reply mode: no human takeover; put the conversation back on AI.
+            conversation.automation_mode = AutomationMode.AI_ACTIVE.value
+            await self.session.commit()
+            mode = AutomationMode.AI_ACTIVE
         if mode != AutomationMode.AI_ACTIVE:
             # Human takeover / paused / closed: never auto-reply. Flag for staff instead.
             conversation.needs_attention = True
@@ -244,13 +255,13 @@ class AIOrchestrator:
         await LeadService(self.session).capture_from_ai(conversation, decisions.intent, decisions.lead, text)
         await self.session.commit()
 
-        if decisions.escalation.suppress_reply:
+        if decisions.escalation.suppress_reply and not always:
             conversation.needs_attention = True
             await self.session.commit()
             metrics.inc("orchestrator", {"action": "suppressed"})
             return OrchestrationResult(action="suppressed", decisions=decisions)
 
-        if decisions.escalation.escalate:
+        if decisions.escalation.escalate and not always:
             return await self._escalate(conversation, customer, message, decisions, language, idempotency_key, event_id)
 
         composed = await self.compose_reply(text=text, language=language, decisions=decisions,
@@ -327,7 +338,7 @@ class AIOrchestrator:
         lang = language or detect_language(text)
         earlier = [h["content"] for h in history if h.get("role") == "user"]
         decisions = await self.engine.decide(text, earlier, rs)
-        if decisions.escalation.suppress_reply:
+        if decisions.escalation.suppress_reply and not always:
             return OrchestrationResult(action="suppressed", decisions=decisions, prompt_version=self.prompt.version)
         if decisions.escalation.escalate:
             kind = "medical_handoff" if "medical_suitability" in decisions.escalation.reasons else "handoff"

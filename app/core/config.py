@@ -44,6 +44,10 @@ class Settings(BaseSettings):
     # Seed H2H business, branches, services and knowledge on startup (idempotent; never overwrites
     # existing rows). Needed for throwaway databases such as SQLite in /tmp on Render.
     auto_seed: bool = True
+    # ALWAYS_REPLY (owner request 2026-12-06): the AI answers every customer message. No human
+    # takeover pause, no auto-escalation/suppression, and validator issues are logged but never
+    # replace the AI's reply with a canned message. Set ALWAYS_REPLY=false for the strict mode.
+    always_reply: bool = True
 
     # --- Data stores -------------------------------------------------------------------
     database_url: str = "sqlite+aiosqlite:///./h2h_dev.db"
@@ -94,7 +98,7 @@ class Settings(BaseSettings):
     jev_model: str = "jev-latest"
     jev_base_url: str = "https://api.typesafe.ai"
     jev_timeout_seconds: float = 10
-    jev_enabled: bool = True
+    jev_enabled: bool = False  # off by default (owner request 2026-12-06): intent via local rules
     jev_max_retries: int = 2
     jev_max_concurrency: int = 8
     jev_queue_timeout_seconds: float = 5
@@ -133,7 +137,7 @@ class Settings(BaseSettings):
     intent_confidence_threshold: float = 0.40
     escalation_probability_threshold: float = 0.6
     safety_block_threshold: float = 0.7
-    takeover_on_business_app_reply: bool = True
+    takeover_on_business_app_reply: bool = False
     human_takeover_auto_release_minutes: int = 0  # 0 = never auto-release
     reopen_closed_conversations: bool = True
     history_message_limit: int = 12

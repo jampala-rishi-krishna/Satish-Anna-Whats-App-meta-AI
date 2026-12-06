@@ -25,6 +25,8 @@ os.environ.update(
         "GROQ_API_KEY": "",
         "TYPESAFE_API_KEY": "",
         "JEV_ENABLED": "false",
+        "ALWAYS_REPLY": "false",  # most tests cover the strict mode; see test_always_reply.py
+        "TAKEOVER_ON_BUSINESS_APP_REPLY": "true",
         "WHATSAPP_MOCK_MODE": "true",
         "META_ACCESS_TOKEN": "",
         "META_PHONE_NUMBER_ID": "",
