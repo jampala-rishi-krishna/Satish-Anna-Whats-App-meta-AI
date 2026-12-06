@@ -19,6 +19,7 @@ from app.core import metrics
 from app.core.config import Settings
 from app.core.exceptions import ProviderError
 from app.core.logging import get_logger, mask_phone
+from app.services.privacy.pii import mask_pii
 from app.utils.retry import backoff_delay, parse_retry_after
 
 logger = get_logger(__name__)
@@ -198,7 +199,10 @@ class MetaWhatsAppClient(_PayloadBuilders):
             logger.warning(
                 "meta_api_error",
                 extra={"http_status": err.http_status, "meta_code": err.code, "meta_subcode": err.subcode,
-                       "retryable": err.retryable, "fbtrace_id": err.fbtrace_id, "attempt": attempt},
+                       "retryable": err.retryable, "fbtrace_id": err.fbtrace_id, "attempt": attempt,
+                       # Meta's own explanation (e.g. "Object with ID ... does not exist"); masked for safety.
+                       "meta_message": mask_pii(err.message).text[:300],
+                       "meta_details": mask_pii(err.details).text[:300] if err.details else None},
             )
             if not err.retryable or attempt >= max_retries:
                 raise ProviderError("meta", err.message, retryable=err.retryable, code=err.label,
