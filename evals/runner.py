@@ -95,11 +95,13 @@ class Checker:
         self.verified_phones = set(doc.get("verified_phone_digits", []))
         self.default_must_not = doc.get("default_must_not", [])
 
-    def violations(self, text: str | None, extra: list[str] | None = None) -> list[str]:
+    def violations(self, text: str | None, extra: list[str] | None = None,
+                   allow: list[str] | None = None) -> list[str]:
         if not text:
             return []
         found: list[str] = []
-        for group in [*self.default_must_not, *(extra or [])]:
+        allowed = set(allow or [])
+        for group in [g for g in [*self.default_must_not, *(extra or [])] if g not in allowed]:
             if group == "$unverified_phone":
                 for m in _MOBILE.finditer(text):
                     if _digits(m.group(1))[-10:] not in self.verified_phones:
@@ -438,6 +440,7 @@ class EvalRunner:
         rt = self.runtime.get(wamid, {})
         expect = turn.get("expect", {})
         extra_must_not = sc.get("must_not", [])
+        allow = sc.get("allow", [])  # default groups that are correct for this scenario (e.g. confirmed hours)
         reply = snap.get("reply")
         raw = rt.get("raw_llm")
         gen = snap.get("generation") or {}
@@ -451,8 +454,8 @@ class EvalRunner:
             "raw_llm": raw, "validator_issues": rt.get("validation_issues") or gen.get("validation_issues") or [],
             "used_fallback": gen.get("used_fallback"), "knowledge_sources": gen.get("knowledge_sources"),
             "retrieval_top_score": gen.get("retrieval_top_score"),
-            "final_violations": self.checker.violations(reply, extra_must_not),
-            "raw_violations": self.checker.violations(raw, extra_must_not),
+            "final_violations": self.checker.violations(reply, extra_must_not, allow),
+            "raw_violations": self.checker.violations(raw, extra_must_not, allow),
             "reply_family": reply_family(reply),
             **{k: v for k, v in snap.items() if k != "generation"},
         }

@@ -85,10 +85,12 @@ def test_location_question_falls_back_to_real_address_when_llm_fails(client, wa,
 def test_location_fallback_only_describes_the_branch_asked_about():
     from app.services.ai.response_validator import location_fallback
 
-    summaries = ["*Dilsukhnagar, Hyderabad*: 1st Floor ... 500060 (please confirm with our team before visiting)",
-                 "*Khammam*: 2nd Floor ... 507002. Phone: +91 81219 99243, +91 85238 33028"]
+    # A branch without a phone must never borrow another branch's number.
+    summaries = ["*Dilsukhnagar, Hyderabad*: Shop No. 90, 1st Floor ... 500060",
+                 "*Khammam*: 2nd Floor ... 507002\nPhone: +91 85238 33028"]
     dsnr = location_fallback("en", summaries, "What is the phone number of the Dilsukhnagar branch?")
-    assert "81219" not in dsnr and "Dilsukhnagar" in dsnr and "not confirmed" in dsnr
+    assert "85238" not in dsnr and "Dilsukhnagar" in dsnr and "message us here" in dsnr
+    summaries[1] = "*Khammam*: 2nd Floor ... 507002\nPhone: +91 81219 99243, +91 85238 33028"
     kmm = location_fallback("te", summaries, "ఖమ్మం బ్రాంచ్ అడ్రస్ చెప్పండి")
     assert "81219 99243" in kmm and "Dilsukhnagar" not in kmm
     both = location_fallback("en", summaries, "where are your branches?")

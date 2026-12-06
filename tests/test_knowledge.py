@@ -35,8 +35,9 @@ async def test_hash_embedder_similarity():
 
 def test_seed_knowledge_excludes_unverified_facts():
     text = " ".join(d["content"] for d in knowledge_documents())
-    assert "8121999243" not in text.replace(" ", "")  # phones only on branch rows
-    assert "7:00 PM" not in text and "10:00 PM" not in text
+    digits = text.replace(" ", "")
+    assert "08511096217" not in digits and "08460300112" not in digits  # unverified directory numbers
+    assert "10:00 PM" not in text  # conflicting directory hours
     assert "₹" not in text and "Rs." not in text
 
 
@@ -78,8 +79,10 @@ def test_business_endpoints(client, staff_headers):
     business = client.get("/api/v1/business", headers=staff_headers).json()
     assert business["business_name"] == "Hair 2 Hair Studio"
     branches = {b["branch_name"]: b for b in client.get("/api/v1/branches", headers=staff_headers).json()}
-    assert branches["Khammam"]["hours_verification_status"] == "THIRD_PARTY_REPORTED"
-    assert branches["Dilsukhnagar, Hyderabad"]["phone_number"] is None
+    assert branches["Khammam"]["hours_verification_status"] == "VERIFIED_OFFICIAL"
+    dsnr = branches["Dilsukhnagar, Hyderabad"]
+    assert dsnr["phone_number"] == "+91 81219 99243" and dsnr["phone_verification_status"] == "VERIFIED_BY_OWNER"
+    assert dsnr["opening_hours"] is None
     services = client.get("/api/v1/services", headers=staff_headers).json()
     assert len(services) == 16 and all(s["price_min"] is None and not s["pricing_verified"] for s in services)
 

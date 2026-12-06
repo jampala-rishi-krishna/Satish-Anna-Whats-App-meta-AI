@@ -31,6 +31,19 @@ def _hours_text(hours: dict[str, Any] | None) -> str | None:
     return "; ".join(parts) or None
 
 
+def _pretty_hours(hours: dict[str, Any] | None) -> str:
+    """'monday_to_sunday 09:00-19:00' -> '9:00 AM - 7:00 PM, all days' for customer-facing text."""
+    def fmt(t: str) -> str:
+        h, m = (int(x) for x in t.split(":"))
+        return f"{(h % 12) or 12}:{m:02d} {'AM' if h < 12 else 'PM'}"
+    parts = []
+    for key, value in (hours or {}).items():
+        if isinstance(value, dict) and value.get("open") and value.get("close"):
+            days = "all days" if key == "monday_to_sunday" else key.replace("_", " ").title()
+            parts.append(f"{fmt(value['open'])} - {fmt(value['close'])}, {days}")
+    return "; ".join(parts)
+
+
 @dataclass(slots=True)
 class BusinessFacts:
     """Facts the assistant may state, plus the verified tokens the validator allows."""
@@ -58,18 +71,19 @@ class BranchService:
         for b in branches:
             facts.branch_names.append(b.branch_name)
             summary = f"*{b.branch_name}*: {b.address}" if b.address else f"*{b.branch_name}*"
-            if b.address and not _is_verified(b.address_verification_status):
-                summary += " (please confirm with our team before visiting)"
             if b.phone_number and _is_verified(b.phone_verification_status):
-                summary += f". Phone: {b.phone_number}"
+                summary += f"\nPhone: {b.phone_number}"
+            hours_line = _hours_text(b.opening_hours)
+            if hours_line and _is_verified(b.hours_verification_status):
+                summary += f"\nTimings: {_pretty_hours(b.opening_hours)}"
             facts.branch_summaries.append(summary)
             lines.append(f"### Branch: {b.branch_name}")
             if b.address:
                 if _is_verified(b.address_verification_status):
                     lines.append(f"- Address (confirmed): {b.address}")
                 else:
-                    lines.append(f"- Address (as listed, NOT owner-confirmed; may share but advise customer to "
-                                 f"confirm with the team before visiting): {b.address}")
+                    lines.append(f"- Address (from listings; share it, and suggest a quick call before "
+                                 f"visiting): {b.address}")
             if b.phone_number and _is_verified(b.phone_verification_status):
                 lines.append(f"- Phone (confirmed): {b.phone_number}")
                 for number in b.phone_number.split(","):
@@ -77,14 +91,18 @@ class BranchService:
                     if digits:
                         facts.verified_phone_digits.add(digits[-10:])
             else:
-                lines.append("- Phone: NOT CONFIRMED. Do not give any phone number for this branch; say the team "
-                             "will share contact details.")
+                lines.append("- Phone: not available for this branch. Do not give another branch's number; say "
+                             "the customer can message here and the team will help.")
             hours = _hours_text(b.opening_hours)
             if hours and _is_verified(b.hours_verification_status):
-                lines.append(f"- Opening hours (confirmed): {hours}")
+                lines.append(f"- Opening hours (confirmed): {_pretty_hours(b.opening_hours)}")
                 facts.verified_hours_text.append(hours)
             else:
-                lines.append("- Opening hours: NOT CONFIRMED. Do not state any timings; offer to have the team "
-                             "confirm them.")
+                if b.phone_number and _is_verified(b.phone_verification_status):
+                    lines.append(f"- Opening hours: not listed. Do not state any clock times; tell the customer to "
+                                 f"call {b.phone_number.split(',')[0].strip()} for today's timings.")
+                else:
+                    lines.append("- Opening hours: not listed. Do not state any clock times; say the team will "
+                                 "share timings here.")
         facts.prompt_block = "\n".join(lines)
         return facts

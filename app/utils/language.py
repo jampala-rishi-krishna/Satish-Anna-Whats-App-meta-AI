@@ -31,6 +31,11 @@ _TENGLISH = {
     "naaku", "ekkada", "entha", "emiti", "andi", "garu", "cheyyali", "jutte", "jutu", "juttu", "ledu",
     "avunu", "chestara", "untundi", "vastanu", "raavali", "ivvandi", "kosam", "baagundi", "chesthara",
     "cheyandi", "unda", "undha", "lo", "ki", "gurinchi", "inka", "ippudu", "repu", "eppudu",
+    "pampandi", "pampu", "pampinchandi", "medheggara", "meedaggara", "daggara", "elanti", "ela",
+    "unnaye", "unnaya", "unnara", "emaina", "edaina", "evaru", "enduku", "entha", "enthaki",
+    "vastara", "ravachu", "raavachha", "cheppara", "chepthara", "kaavala", "kavala", "kaadu", "ledha",
+    "mee", "maa", "baaga", "pettali", "pettandi", "vundi", "vunnayi", "ekada",
+    "chupinchandi", "telusa", "teliyadu", "sare", "sari",
 }
 _AMBIGUOUS = {"hi", "hii", "hello", "hey", "ok", "okay", "yes", "no", "thanks", "thank", "you", "k", "hmm",
               "good", "morning", "evening", "sir", "madam", "namaste", "namaskaram"}

@@ -6,6 +6,7 @@ Sources (research compiled 2026-12):
   JUSTDIAL   Justdial listings / search snippets                         -> THIRD_PARTY_REPORTED
   README     GitHub README of the website project                        -> THIRD_PARTY_REPORTED
   BRIEF      instructions from H2H in the project brief                  -> VERIFIED_BY_OWNER (policies only)
+  OWNER      H2H business profile supplied by the owner's team (2026-12-06) -> VERIFIED_BY_OWNER
 
 Rules:
   * Nothing is invented. Unknown details (procedure, materials, hair grades, base types,
@@ -31,6 +32,10 @@ MAIN_SITE = "https://hair2hair.in/"
 JUSTDIAL = "Justdial listings (third-party; partly from search snippets)"
 README = "GitHub README of the H2H website project (third-party/unofficial)"
 BRIEF = "Project brief supplied by H2H (2026-12)"
+OWNER = "H2H business profile supplied by the owner's team (2026-12-06)"
+INSTAGRAM = "@h2h_hair_studio"
+MAIN_PHONE = "+91 81219 99243"
+KHAMMAM_PHONE_2 = "+91 85238 33028"
 CONTACT_EMAIL = "hair2hairstudiokhammam@gmail.com"  # shown on hair2hairstudio.com
 
 BUSINESS: dict[str, Any] = {
@@ -61,7 +66,8 @@ BRANCHES: list[dict[str, Any]] = [
         "longitude": 80.1456,   # Justdial
         "phone_number": "+91 81219 99243, +91 85238 33028",
         "opening_hours": {"monday_to_sunday": {"open": "09:00", "close": "19:00"}},
-        "hours_verification_status": VS.THIRD_PARTY_REPORTED.value,
+        # Listed on the official site hair2hairstudio.com; the bot also suggests a quick call before visiting.
+        "hours_verification_status": VS.VERIFIED_OFFICIAL.value,
         "phone_verification_status": VS.VERIFIED_OFFICIAL.value,
         "address_verification_status": VS.VERIFIED_OFFICIAL.value,
         "verification_notes": (
@@ -74,21 +80,20 @@ BRANCHES: list[dict[str, Any]] = [
     },
     {
         "branch_name": "Dilsukhnagar, Hyderabad",
-        "address": "1st Floor, beside Sai Baba Temple, Sai Baba Temple Road, Dilsukhnagar, Hyderabad, "
-        "Telangana 500060",
+        "address": "Shop No. 90, 1st Floor, H2H Hair Studio, beside Sai Baba Temple, Gaddiannaram, Lalitha Nagar, "
+        "Dilsukhnagar, Hyderabad, Telangana 500060",
         "city": "Hyderabad",
         "state": "Telangana",
         "postal_code": "500060",
         "country": "India",
-        "phone_number": None,  # Not confirmed. Never substitute another branch's number.
-        "opening_hours": None,
+        "phone_number": "+91 81219 99243",
+        "opening_hours": None,  # Opens 7:00 AM per listings; closing time not supplied yet.
         "hours_verification_status": VS.UNCONFIRMED.value,
-        "phone_verification_status": VS.UNCONFIRMED.value,
-        "address_verification_status": VS.THIRD_PARTY_REPORTED.value,
+        "phone_verification_status": VS.VERIFIED_BY_OWNER.value,
+        "address_verification_status": VS.VERIFIED_BY_OWNER.value,
         "verification_notes": (
-            "Address from Justdial and the website GitHub README. Justdial 'opens at 7:00 am' looks like a "
-            "listing quirk; real hours unknown. Contact number not confirmed. Justdial lists hair patch and "
-            "hair fixing services here."
+            "Address and phone from the owner's business profile (2026-12-06). Closing time not supplied; "
+            "the assistant tells customers to call the branch number for timings."
         ),
     },
 ]
@@ -224,36 +229,42 @@ def knowledge_documents() -> list[dict[str, Any]]:
             "source": OWN_SITE,
             "verification_status": VS.VERIFIED_OFFICIAL.value,
             "content": (
+                "Questions this answers: Khammam branch address, location, ekkada undi, directions, contact "
+                "number, timings.\n\n"
                 "Hair 2 Hair Studio, Khammam branch. Address: 2nd Floor, Flat 201, Star Complex, near the New Bus "
-                "Stand and RK Bar & Restaurant, Khammam, Telangana 507002. It serves customers from Khammam and "
-                "surrounding areas. Opening hours are awaiting owner confirmation; offer to have the team "
-                "confirm timings before a visit."
+                "Stand and RK Bar & Restaurant, Khammam, Telangana 507002. Landmark: New Bus Stand. "
+                f"Phone / WhatsApp: {MAIN_PHONE} and {KHAMMAM_PHONE_2}. Timings: 9:00 AM to 7:00 PM, all days "
+                "(as listed on the official website; a quick call before visiting is a good idea). Serves "
+                "customers from Khammam, Kothagudem and surrounding areas."
             ),
         },
         {
             "title": "Dilsukhnagar, Hyderabad branch",
             "category": "branch",
-            "source": f"{JUSTDIAL}; {README}",
-            "verification_status": VS.THIRD_PARTY_REPORTED.value,
+            "source": OWNER,
+            "verification_status": VS.VERIFIED_BY_OWNER.value,
             "content": (
-                "Hair 2 Hair Studio, Dilsukhnagar branch, Hyderabad. Listed address: 1st Floor, beside Sai Baba "
-                "Temple, Sai Baba Temple Road, Dilsukhnagar, Hyderabad, Telangana 500060. Directory listings "
-                "mention hair patch and hair fixing services here. The address comes from listings: advise "
-                "customers to confirm with the team before visiting. Opening hours and the contact number are "
-                "not confirmed; never give another branch's number for this branch."
+                "Questions this answers: Hyderabad branch address, Dilsukhnagar location, ekkada undi, "
+                "directions, contact number, timings.\n\n"
+                "Hair 2 Hair Studio, Dilsukhnagar branch, Hyderabad. Address: Shop No. 90, 1st Floor, H2H Hair "
+                "Studio, beside Sai Baba Temple, Gaddiannaram, Lalitha Nagar, Dilsukhnagar, Hyderabad, Telangana "
+                f"500060. Landmark: beside Sai Baba Temple, Gaddiannaram. Phone / WhatsApp: {MAIN_PHONE}. Hair "
+                "patch fixing, bonding, weaving and wigs are done here. Exact timings: call the branch number "
+                "before visiting."
             ),
         },
         {
             "title": "Locations, home visits and other listings",
             "category": "policy",
-            "source": f"{BRIEF}; research of {OWN_SITE}, {README}, {JUSTDIAL}",
+            "source": f"{BRIEF}; {OWNER}",
             "verification_status": VS.VERIFIED_BY_OWNER.value,
             "content": (
-                "H2H has two branches: Khammam and Dilsukhnagar (Hyderabad). Home visits, doorstep service, "
-                "visits to other cities and shipping of wigs are NOT confirmed: if asked, say the team will "
-                "confirm. A directory listing named 'Hair 2 Hair Studio' at Bypass Road, Raparthi Nagar, Khammam "
-                "is not confirmed as part of H2H: do not mention or direct customers there; if a customer asks "
-                "about it, say the team will clarify. Do not quote ratings or review counts."
+                "H2H has two physical branches: Khammam and Dilsukhnagar (Hyderabad). Kukatpally (Hyderabad) is "
+                "a planned area and Kothagudem customers are served, but neither is a confirmed physical branch: "
+                "send those customers to Dilsukhnagar or Khammam. Home visits, doorstep service and shipping of "
+                "wigs are not confirmed: if asked, say the team will check and reply. A directory listing at "
+                "Bypass Road, Raparthi Nagar, Khammam is not part of H2H: do not direct customers there. "
+                f"Instagram: {INSTAGRAM}. Do not quote ratings or review counts."
             ),
         },
         {
@@ -272,6 +283,37 @@ def knowledge_documents() -> list[dict[str, Any]]:
                 "- Wigs: full or partial hair units for men and women; chemotherapy wigs are for hair loss from "
                 "chemotherapy.\n"
                 "Which option suits a person depends on their needs; that is assessed at the consultation."
+            ),
+        },
+        {
+            "title": "Hair patch types (general guide)",
+            "category": "faq",
+            "source": "General industry knowledge (not an H2H stock list)",
+            "verification_status": VS.THIRD_PARTY_REPORTED.value,
+            "content": (
+                "Questions this answers: hair patch types, which patch is best, lace vs skin, natural look.\n\n"
+                "General types of hair patches / hair systems: lace (light mesh base, natural hairline look), "
+                "skin or PU (thin skin-like base), monofilament (mesh base, hair tied through it), human hair "
+                "patches (most natural, can be styled) and synthetic hair systems (cheaper, less heat-friendly). "
+                "Present these as general information; which one suits the customer and what is in stock at H2H "
+                "is decided at the free consultation after the team sees the hair-loss area."
+            ),
+        },
+        {
+            "title": "Who H2H helps and how a visit works",
+            "category": "consultation",
+            "source": OWNER,
+            "verification_status": VS.VERIFIED_BY_OWNER.value,
+            "content": (
+                "H2H helps men with thinning hair or baldness (hair patches, hairline and crown replacement), "
+                "women with thinning hair (wigs, toppers, volume), women wanting extra length or volume (I-tip, "
+                "clip-in and human hair extensions), chemotherapy wig customers (gentle, staff-assisted), salons "
+                "and resellers (wholesale) and existing customers (patch maintenance and servicing).\n\n"
+                "How it works: the customer tells us what they need and which branch suits them (Dilsukhnagar "
+                "or Khammam); they come for a free consultation where the technician checks the area and "
+                "suggests the right product, fixing method (bonding, weaving or clip-in) and price; then the "
+                "fitting is scheduled. Existing customers can come for patch maintenance, re-bonding and "
+                "servicing; the team shares the charges at the branch."
             ),
         },
         {
@@ -333,12 +375,13 @@ def knowledge_documents() -> list[dict[str, Any]]:
 # --- Multilingual knowledge ----------------------------------------------------------------
 # Translations of the most important VERIFIED facts / FAQs so Telugu, Tenglish, Hindi and
 # Hinglish questions retrieve answers in the customer's own language. Same verification status
-# as the English original. Deliberately NOT included: prices, opening hours, the Dilsukhnagar
-# phone number, and phone digits in general (verified Khammam numbers reach the assistant via
-# the branch facts, so owner corrections stay in one place).
+# as the English original. Deliberately NOT included: prices. Phone numbers and timings reach
+# the assistant via the branch facts, so owner corrections stay in one place.
 _ML_LANG_NAMES = {"te": "Telugu", "te-Latn": "Tenglish", "hi": "Hindi", "hi-Latn": "Hinglish"}
+_PHONE_LINE = f"{MAIN_PHONE}"
 _KHAMMAM_ADDR = "2nd Floor, Flat 201, Star Complex, near the New Bus Stand and RK Bar & Restaurant, Khammam 507002"
-_DSNR_ADDR = "1st Floor, beside Sai Baba Temple, Sai Baba Temple Road, Dilsukhnagar, Hyderabad 500060"
+_DSNR_ADDR = ("Shop No. 90, 1st Floor, beside Sai Baba Temple, Gaddiannaram, Lalitha Nagar, Dilsukhnagar, "
+              "Hyderabad 500060")
 
 _MULTILINGUAL: dict[str, dict[str, Any]] = {
     "services": {
@@ -395,31 +438,26 @@ _MULTILINGUAL: dict[str, dict[str, Any]] = {
     },
     "khammam": {
         "base_title": "Khammam branch", "category": "branch", "source": OWN_SITE, "status": VS.VERIFIED_OFFICIAL.value,
-        "te": f"ఖమ్మం బ్రాంచ్ చిరునామా (అడ్రస్): {_KHAMMAM_ADDR}. ఈ బ్రాంచ్ యొక్క ధృవీకరించిన ఫోన్ నంబర్లు "
-              "బ్రాంచ్ వివరాల్లో ఉన్నాయి, వాటిని కస్టమర్‌కు ఇవ్వవచ్చు. టైమింగ్స్ ఇంకా నిర్ధారించలేదు; రాకముందు టీమ్ "
-              "నిర్ధారిస్తుంది.",
-        "te-Latn": f"Khammam branch address: {_KHAMMAM_ADDR}. Ee branch verified phone numbers branch details lo "
-                   "unnayi, customer ki ivvachu. Timings inka confirm kaaledu; visit mundu team confirm chestundi.",
-        "hi": f"खम्मम ब्रांच का पता (एड्रेस): {_KHAMMAM_ADDR}। इस ब्रांच के वेरिफाइड फ़ोन नंबर ब्रांच डिटेल्स में हैं, ग्राहक "
-              "को दिए जा सकते हैं। टाइमिंग अभी कन्फर्म नहीं है; आने से पहले टीम कन्फर्म करेगी।",
-        "hi-Latn": f"Khammam branch ka address: {_KHAMMAM_ADDR}. Is branch ke verified phone number branch details "
-                   "mein hain, customer ko diye ja sakte hain. Timing abhi confirm nahi hai; aane se pehle team "
-                   "confirm karegi.",
+        "te": f"ఖమ్మం బ్రాంచ్ అడ్రస్ ఎక్కడ ఉంది? చిరునామా: {_KHAMMAM_ADDR}. న్యూ బస్ స్టాండ్ దగ్గర, స్టార్ కాంప్లెక్స్ 2వ "
+              "అంతస్తు. ఫోన్ నంబర్లు మరియు టైమింగ్స్ బ్రాంచ్ వివరాల్లో ఉన్నాయి.",
+        "te-Latn": f"Khammam branch address ekkada undi? Address: {_KHAMMAM_ADDR}. New Bus Stand daggara, Star "
+                   "Complex 2nd floor lo untundi. Phone numbers and timings branch details lo unnayi.",
+        "hi": f"खम्मम ब्रांच कहाँ है? पता: {_KHAMMAM_ADDR}। न्यू बस स्टैंड के पास, स्टार कॉम्प्लेक्स दूसरी मंज़िल। फ़ोन "
+              "नंबर और टाइमिंग ब्रांच डिटेल्स में हैं।",
+        "hi-Latn": f"Khammam branch kahan hai? Address: {_KHAMMAM_ADDR}. New Bus Stand ke paas, Star Complex 2nd "
+                   "floor. Phone number aur timing branch details mein hain.",
     },
     "dilsukhnagar": {
-        "base_title": "Dilsukhnagar, Hyderabad branch", "category": "branch", "source": f"{JUSTDIAL}; {README}",
-        "status": VS.THIRD_PARTY_REPORTED.value,
-        "te": f"దిల్‌సుఖ్‌నగర్, హైదరాబాద్ బ్రాంచ్ లిస్టెడ్ చిరునామా: {_DSNR_ADDR}. ఇది లిస్టింగ్‌ల నుండి వచ్చిన "
-              "చిరునామా; రాకముందు టీమ్‌తో నిర్ధారించుకోవాలి. టైమింగ్స్ మరియు ఫోన్ నంబర్ నిర్ధారించలేదు; వేరే బ్రాంచ్ "
-              "నంబర్ ఇవ్వకూడదు.",
-        "te-Latn": f"Dilsukhnagar, Hyderabad branch listed address: {_DSNR_ADDR}. Idi listings nunchi vachina "
-                   "address; visit mundu team tho confirm cheskovali. Timings and phone number confirm kaaledu; "
-                   "vere branch number ivvakudadu.",
-        "hi": f"दिलसुखनगर, हैदराबाद ब्रांच का लिस्टेड पता: {_DSNR_ADDR}। यह लिस्टिंग से लिया गया पता है; आने से पहले "
-              "टीम से कन्फर्म करें। टाइमिंग और फ़ोन नंबर कन्फर्म नहीं हैं; दूसरी ब्रांच का नंबर न दें।",
-        "hi-Latn": f"Dilsukhnagar, Hyderabad branch ka listed address: {_DSNR_ADDR}. Yeh listings se liya gaya "
-                   "address hai; aane se pehle team se confirm karein. Timing aur phone number confirm nahi hain; "
-                   "doosri branch ka number na dein.",
+        "base_title": "Dilsukhnagar, Hyderabad branch", "category": "branch", "source": OWNER,
+        "status": VS.VERIFIED_BY_OWNER.value,
+        "te": f"హైదరాబాద్ / దిల్‌సుఖ్‌నగర్ బ్రాంచ్ అడ్రస్ ఎక్కడ ఉంది? చిరునామా: {_DSNR_ADDR}. గడ్డిఅన్నారం సాయిబాబా "
+              "గుడి పక్కన, 1వ అంతస్తు. ఫోన్ నంబర్ బ్రాంచ్ వివరాల్లో ఉంది.",
+        "te-Latn": f"Hyderabad / Dilsukhnagar branch address ekkada undi? Address: {_DSNR_ADDR}. Gaddiannaram Sai "
+                   "Baba temple pakkana, 1st floor lo untundi. Phone number branch details lo undi.",
+        "hi": f"हैदराबाद / दिलसुखनगर ब्रांच कहाँ है? पता: {_DSNR_ADDR}। गड्डिअन्नारम साईं बाबा मंदिर के बगल में, पहली "
+              "मंज़िल। फ़ोन नंबर ब्रांच डिटेल्स में है।",
+        "hi-Latn": f"Hyderabad / Dilsukhnagar branch kahan hai? Address: {_DSNR_ADDR}. Gaddiannaram Sai Baba mandir "
+                   "ke bagal mein, 1st floor. Phone number branch details mein hai.",
     },
     "chemo": {
         "base_title": "Service: Chemotherapy Wigs", "category": "chemotherapy_wigs", "source": OWN_SITE,

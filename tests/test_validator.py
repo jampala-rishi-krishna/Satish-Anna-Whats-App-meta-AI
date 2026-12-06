@@ -84,9 +84,10 @@ def test_prompt_marks_unverified_facts(client, wa, llm):
     wa_id = new_wa_id()
     send_customer_message(client, wa_id, "where is your Dilsukhnagar branch located? need wig")
     system = llm.calls[-1][0]["content"]
-    assert "Opening hours: NOT CONFIRMED" in system
+    assert "Opening hours: not listed" in system  # Dilsukhnagar: no clock times, call the branch instead
+    assert "Opening hours (confirmed): 9:00 AM - 7:00 PM, all days" in system  # Khammam (official site)
     assert "No verified prices exist" in system
-    assert "Phone (confirmed): +91 81219 99243" in system  # Khammam (official site)
+    assert "Phone (confirmed): +91 81219 99243" in system
 
 
 def test_foreign_script_glitch_is_blocked():
@@ -106,7 +107,7 @@ def test_markdown_bold_converted_to_whatsapp_bold():
     result = validate_reply("### Branch\nVisit our **Khammam** branch for a **free consultation**.",
                             BusinessFacts(prompt_block=""), PriceFacts(prompt_block=""))
     assert result.ok
-    assert result.text == "Branch Visit our *Khammam* branch for a *free consultation*."
+    assert result.text == "Branch\nVisit our *Khammam* branch for a *free consultation*."
     assert "markdown_converted" in result.issues
 
 
@@ -120,7 +121,8 @@ def test_long_replies_are_shortened_to_whatsapp_style():
     out = shorten_for_whatsapp(long_reply)
     assert len(out) <= MAX_REPLY_CHARS
     assert out.endswith("Which branch would you prefer?")
-    assert "Hair patches, Wigs, Extensions." in out and "\n" not in out
+    assert "We offer: Hair patches, Wigs, Extensions." in out  # list flattened, no bullets
+    assert "- " not in out
 
 
 def test_short_replies_are_untouched():

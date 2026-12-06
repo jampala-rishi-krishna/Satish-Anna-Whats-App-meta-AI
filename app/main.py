@@ -13,13 +13,23 @@ from app.core.config import get_settings
 from app.core.exceptions import register_exception_handlers
 from app.core.logging import configure_logging, get_logger
 from app.core.middleware import BodySizeLimitMiddleware, RateLimiter, RateLimitMiddleware, RequestContextMiddleware
-from app.database.init_db import create_all
+from app.database.init_db import create_all, seed_business, seed_knowledge
 from app.database.session import dispose_engine, get_engine, get_session_factory
 from app.services.container import ServiceContainer
 from app.workers.queue import InlineQueue, RedisQueue, connect_redis
 from app.workers.webhook_worker import WebhookProcessor
 
 logger = get_logger(__name__)
+
+
+async def _seed(container: ServiceContainer) -> None:
+    """Load H2H business facts and knowledge so the assistant never answers from an empty database."""
+    try:
+        async with get_session_factory()() as session:
+            await seed_business(session)
+            await seed_knowledge(session, container.embedder)
+    except Exception as exc:  # never block startup on seeding
+        logger.warning("startup_seed_failed", extra={"exc_type": type(exc).__name__, "error": str(exc)[:300]})
 
 
 @asynccontextmanager
@@ -30,6 +40,8 @@ async def lifespan(app: FastAPI) -> AsyncIterator[None]:
         await create_all(get_engine())
     redis = await connect_redis(settings.redis_url)
     container = ServiceContainer.build(settings, get_session_factory(), redis)
+    if settings.auto_seed:
+        await _seed(container)
     processor = WebhookProcessor(container)
     if settings.queue_backend == "redis" and redis is not None:
         app.state.queue = RedisQueue(redis)

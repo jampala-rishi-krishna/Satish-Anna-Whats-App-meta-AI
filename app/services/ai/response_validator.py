@@ -19,9 +19,9 @@ from app.core.constants import Intent
 from app.services.business.branch_service import BusinessFacts
 from app.services.business.service_catalog import PriceFacts
 
-MAX_REPLY_CHARS = 350  # WhatsApp-style: short, human replies (owner request)
+MAX_REPLY_CHARS = 450  # WhatsApp-style: short, human replies; room for one branch address block
 MAX_EMOJIS = 1
-ALLOWED_DOMAINS = ("hair2hair.in", "hair2hairstudio.com")
+ALLOWED_DOMAINS = ("hair2hair.in", "hair2hairstudio.com", "instagram.com")
 
 _PRICE = re.compile(
     r"(₹\s?\d[\d,]*(?:\.\d+)?\s?[kK]?|\b(?:rs\.?|inr|rupees?)\s?\d[\d,]*(?:\.\d+)?\s?[kK]?"
@@ -211,11 +211,21 @@ _LIST_MARKER = re.compile(r"(?m)^[ \t]*(?:[-*•▪◦]|\d{1,2}[.)])[ \t]+")
 _SENTENCES = re.compile(r"[^.!?।]+[.!?।]+[\"')\]]*|[^.!?।]+$")
 
 
+def _close_list(parts: list[str], items: list[str]) -> None:
+    """Flatten list items into one sentence, joined onto an introducing line ending with ':'."""
+    sentence = ", ".join(items) + "."
+    if parts and parts[-1].endswith(":"):
+        parts[-1] = f"{parts[-1]} {sentence}"
+    else:
+        parts.append(sentence)
+
+
 def shorten_for_whatsapp(text: str, limit: int = MAX_REPLY_CHARS) -> str:
     """Make a reply read like a WhatsApp message: no list formatting, at most `limit` chars.
 
-    Lists are flattened into sentences. If still too long, keep the opening sentences and the
-    closing question (the customer should always know what we are asking).
+    Lists are flattened into sentences; ordinary line breaks (e.g. an address block) are kept. If
+    still too long, keep the opening sentences and the closing question (the customer should always
+    know what we are asking).
     """
     parts: list[str] = []
     items: list[str] = []
@@ -227,12 +237,12 @@ def shorten_for_whatsapp(text: str, limit: int = MAX_REPLY_CHARS) -> str:
             items.append(_LIST_MARKER.sub("", line).rstrip(".;,"))
             continue
         if items:  # close a list as one comma-separated sentence
-            parts.append(", ".join(items) + ".")
+            _close_list(parts, items)
             items = []
         parts.append(line)
     if items:
-        parts.append(", ".join(items) + ".")
-    flat = re.sub(r" {2,}", " ", " ".join(parts)).strip()
+        _close_list(parts, items)
+    flat = re.sub(r" {2,}", " ", "\n".join(parts)).strip()
     if len(flat) <= limit:
         return flat
     sentences = [s.strip() for s in _SENTENCES.findall(flat) if s.strip()]
@@ -257,7 +267,7 @@ def shorten_for_whatsapp(text: str, limit: int = MAX_REPLY_CHARS) -> str:
 # --- Safe deterministic messages (used when the LLM is unavailable or a reply is blocked) ---
 SAFE_MESSAGES: dict[str, dict[str, str]] = {
     "generic": {
-        "te-en": "Hair 2 Hair Studio ni contact chesinanduku thanks andi! Meeku e hair solution kavali, and e branch convenient (Khammam or Dilsukhnagar, Hyderabad) cheppagalara? Maa team help chestundi, free consultation kuda undi.",
+        "te-en": "Namaskaram andi! H2H Hair 2 Hair Studio ki welcome. Hair patch, wig, extensions, emaina kavalante cheppandi, nenu help chestanu.",
         "hi-Latn": "Hair 2 Hair Studio se contact karne ke liye thank you! Aapko kaunsa hair solution chahiye aur kaunsi branch convenient hai (Khammam ya Dilsukhnagar, Hyderabad)? Hamari team help karegi, free consultation bhi available hai.",
         "en": "Thank you for contacting Hair 2 Hair Studio! Could you tell me which hair solution you are "
               "looking for and which branch you prefer (Khammam or Dilsukhnagar, Hyderabad)? Our team will be "
@@ -284,10 +294,10 @@ SAFE_MESSAGES: dict[str, dict[str, str]] = {
               "దిల్‌సుఖ్‌నగర్, హైదరాబాద్) అనుకూలం? ఉచిత కన్సల్టేషన్ కూడా బుక్ చేసుకోవచ్చు.",
     },
     "hours": {
-        "te-en": "Adiginanduku thanks andi! Mee preferred branch (Khammam or Dilsukhnagar, Hyderabad) timings maa team confirm chestundi. Meeru e branch ki raavalanukuntunnaru?",
-        "hi-Latn": "Poochne ke liye thank you! Aapki preferred branch (Khammam ya Dilsukhnagar, Hyderabad) ki timings hamari team confirm karegi. Aap kaunsi branch visit karna chahenge?",
-        "en": "Thank you for asking! Our team will confirm the current timings for your preferred branch "
-              "(Khammam or Dilsukhnagar, Hyderabad). Which branch would you like to visit?",
+        "te-en": "Khammam branch 9 AM - 7 PM, anni rojulu open untundi andi. Dilsukhnagar timings kosam +91 81219 99243 ki call cheyandi. Meeru e branch ki vasthunnaru?",
+        "hi-Latn": "Khammam branch 9 AM - 7 PM, har din open rehti hai. Dilsukhnagar ki timing ke liye +91 81219 99243 par call kijiye. Aap kaunsi branch aayenge?",
+        "en": "Our Khammam branch is open 9 AM - 7 PM, all days. For Dilsukhnagar timings, please call "
+              "+91 81219 99243. Which branch are you planning to visit?",
         "hi": "पूछने के लिए धन्यवाद! हमारी टीम आपकी पसंदीदा ब्रांच (खम्मम या दिलसुखनगर, हैदराबाद) का समय कन्फर्म करेगी। "
               "आप किस ब्रांच में आना चाहेंगे?",
         "te": "అడిగినందుకు ధన్యవాదాలు! మీకు నచ్చిన బ్రాంచ్ (ఖమ్మం లేదా దిల్‌సుఖ్‌నగర్, హైదరాబాద్) సమయాలను మా టీమ్ "
@@ -384,11 +394,11 @@ LOCATION_INTRO = {
     "hi-Latn": "Hamari branch details yeh hain:",
 }
 LOCATION_OUTRO = {
-    "en": "Our team will confirm the timings before your visit. A free consultation is available.",
-    "te-en": "Visit mundu timings maa team confirm chestundi. Free consultation kuda undi.",
-    "te": "మీరు రావడానికి ముందు సమయాలను మా టీమ్ నిర్ధారిస్తుంది. ఉచిత కన్సల్టేషన్ కూడా ఉంది.",
-    "hi": "आने से पहले हमारी टीम समय की पुष्टि करेगी। फ्री कंसल्टेशन भी उपलब्ध है।",
-    "hi-Latn": "Aane se pehle hamari team timings confirm karegi. Free consultation bhi available hai.",
+    "en": "Please give us a quick call before you come. Consultation is free.",
+    "te-en": "Vachhe mundu okasari call chesthe better andi. Consultation free.",
+    "te": "రావడానికి ముందు ఒకసారి కాల్ చేయండి. కన్సల్టేషన్ ఉచితం.",
+    "hi": "आने से पहले एक बार कॉल कर लीजिए। कंसल्टेशन फ्री है।",
+    "hi-Latn": "Aane se pehle ek baar call kar lijiye. Consultation free hai.",
 }
 
 
@@ -398,8 +408,8 @@ BRANCH_ALIASES = {
                      "హైదరాబాద్", "दिलसुखनगर", "हैदराबाद"),
 }
 NO_PHONE_NOTE = {
-    "en": "The phone number for this branch is not confirmed yet; our team will share contact details here.",
-    "te-en": "Ee branch phone number inka confirm kaaledu; maa team ikkade contact details share chestundi.",
+    "en": "You can message us here any time and our team will help.",
+    "te-en": "Emaina doubt unte ikkade message cheyandi, maa team help chestundi.",
     "te": "ఈ బ్రాంచ్ ఫోన్ నంబర్ ఇంకా నిర్ధారించలేదు; మా టీమ్ ఇక్కడే వివరాలు పంపుతుంది.",
     "hi": "इस ब्रांच का फ़ोन नंबर अभी कन्फर्म नहीं है; हमारी टीम यहीं संपर्क जानकारी भेजेगी।",
     "hi-Latn": "Is branch ka phone number abhi confirm nahi hai; hamari team yahin contact details bhejegi.",
@@ -422,7 +432,7 @@ def location_fallback(language: str | None, branch_summaries: list[str], custome
         branch_summaries = [branch_summaries[0] + ". " + NO_PHONE_NOTE.get(lang, NO_PHONE_NOTE["te-en"])]
     intro = LOCATION_INTRO.get(lang, LOCATION_INTRO["te-en"])
     outro = LOCATION_OUTRO.get(lang, LOCATION_OUTRO["te-en"])
-    return intro + "\n\n" + "\n".join(branch_summaries) + "\n\n" + outro
+    return intro + "\n\n" + "\n\n".join(branch_summaries) + "\n\n" + outro
 
 
 def fallback_kind_for_intent(intent: Intent) -> str:

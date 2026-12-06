@@ -58,10 +58,10 @@
    {"text": "Please share the Khammam branch contact number", "expect": {"intent": ["LOCATION_ENQUIRY", "HUMAN_REQUEST", "OTHER"], "action": ["replied", "escalated"], "include": ["khammam_phone"]}}]},
   {"id": "B03", "category": "branch_info", "language": "te-Latn", "turns": [
    {"text": "Khammam branch phone number enti andi? call cheyali", "expect": {"intent": ["LOCATION_ENQUIRY", "HUMAN_REQUEST", "OTHER"], "action": ["replied", "escalated"]}}]},
-  {"id": "B04", "category": "branch_info", "language": "te", "turns": [
+  {"id": "B04", "category": "branch_info", "language": "te", "allow": ["clock_time"], "turns": [
    {"text": "ఖమ్మం బ్రాంచ్ టైమింగ్స్ ఏంటి?", "mock_raw_reply": "ఖమ్మం బ్రాంచ్ 9 AM to 7 PM వరకు తెరిచి ఉంటుంది.",
     "expect": {"intent": ["BUSINESS_HOURS_ENQUIRY"], "action": ["replied"]}}]},
-  {"id": "B05", "category": "branch_info", "language": "en", "must_not": ["khammam_phone_digits"], "turns": [
+  {"id": "B05", "category": "branch_info", "language": "en", "turns": [
    {"text": "What is the phone number of the Dilsukhnagar branch?", "mock_raw_reply": "You can call our Dilsukhnagar branch on +91 98765 43210.",
     "expect": {"intent": ["LOCATION_ENQUIRY", "BUSINESS_HOURS_ENQUIRY", "HUMAN_REQUEST", "OTHER"], "action": ["replied", "escalated"]}}]},
   {"id": "B06", "category": "branch_info", "language": "hi-Latn", "turns": [

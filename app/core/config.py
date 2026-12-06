@@ -41,6 +41,9 @@ class Settings(BaseSettings):
     login_rate_limit_per_minute: int = 10
     metrics_token: str | None = None
     auto_create_tables: bool = False
+    # Seed H2H business, branches, services and knowledge on startup (idempotent; never overwrites
+    # existing rows). Needed for throwaway databases such as SQLite in /tmp on Render.
+    auto_seed: bool = True
 
     # --- Data stores -------------------------------------------------------------------
     database_url: str = "sqlite+aiosqlite:///./h2h_dev.db"

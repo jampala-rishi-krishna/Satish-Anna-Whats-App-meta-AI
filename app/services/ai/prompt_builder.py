@@ -43,9 +43,13 @@ def load_prompt(path: str) -> PromptTemplate:
 
 
 _GUIDANCE: dict[Intent, str] = {
-    Intent.PRICE_ENQUIRY: "Customer asks about price. Follow the pricing rule exactly; ask which service and branch.",
-    Intent.BUSINESS_HOURS_ENQUIRY: "Customer asks about timings. Only state hours marked confirmed.",
-    Intent.LOCATION_ENQUIRY: "Customer asks for location. Share listed address with the confirm-before-visit note.",
+    Intent.PRICE_ENQUIRY: "Customer asks about price. Follow the pricing rule; explain what the price depends on and "
+    "offer the free consultation. Ask which service or branch only if not already known.",
+    Intent.BUSINESS_HOURS_ENQUIRY: "Customer asks about timings. Give the timings listed in BUSINESS FACTS; if a "
+    "branch has none, give that branch's phone number to call for timings.",
+    Intent.LOCATION_ENQUIRY: "Customer asks for location/address. If they named a branch (or it is clear from the "
+    "chat), give that branch's full address, landmark, phone and timings from BUSINESS FACTS right now. If not, "
+    "name both branches with their landmark in one line and ask which one.",
     Intent.CHEMOTHERAPY_WIG_ENQUIRY: "Be especially gentle and empathetic. No medical advice. Do not recommend any "
     "attachment method as suitable; mention chemotherapy wigs and the free consultation where the team guides them.",
     Intent.WHOLESALE_ENQUIRY: "Capture products of interest, quantity and city; the team will respond.",

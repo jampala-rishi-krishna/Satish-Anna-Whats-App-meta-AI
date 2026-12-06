@@ -1,5 +1,17 @@
 # Changelog
 
+## 2026-12-06: prompt h2h-support-v8 (human Tenglish, real branch details)
+
+- **Startup seeding** (`AUTO_SEED`, default on): business, branches, services and knowledge are loaded on
+  startup (idempotent). Fixes the bot replying "team will confirm" on a fresh database (e.g. SQLite in `/tmp`).
+- **Owner business profile**: Dilsukhnagar full address (Shop No. 90, Gaddiannaram, Lalitha Nagar) and phone
+  +91 81219 99243 (VERIFIED_BY_OWNER); Khammam 9 AM - 7 PM marked confirmed (official site). New knowledge:
+  hair patch types guide, who H2H helps / how a visit works, service areas (Kukatpally, Kothagudem), Instagram.
+- **Prompt v8**: "Satish Anna AI Assistant" persona; answer directly with addresses/phones/timings; natural
+  Tenglish with examples; no repeated welcome lines or questions.
+- Fallbacks no longer say "team will confirm" for known details; branch with no listed hours -> call the number.
+- Line breaks kept in replies (address blocks); reply limit 450 chars; more Tenglish words detected.
+
 ## 1.0.0 — 2026-12-02
 
 Complete rebuild of the backend into a production-oriented service.
