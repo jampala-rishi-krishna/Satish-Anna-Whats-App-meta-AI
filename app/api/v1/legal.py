@@ -1,8 +1,13 @@
-"""Public legal pages required by Meta (app settings: Privacy Policy, Terms, data deletion)."""
+"""Public pages: legal pages required by Meta, and the Embedded Signup landing page (/onboard)."""
 
-from fastapi import APIRouter
+import html
+
+from fastapi import APIRouter, Request
 from fastapi.responses import HTMLResponse
 
+from app.core.logging import get_logger
+
+logger = get_logger(__name__)
 router = APIRouter(tags=["legal"])
 
 _STYLE = (
@@ -98,3 +103,24 @@ and confirm by reply.</li>
 <h2>Contact</h2>
 {_CONTACT}
 """)
+
+
+@router.get("/onboard", response_class=HTMLResponse, include_in_schema=False)
+async def onboard(request: Request) -> HTMLResponse:
+    """Landing page for Meta-hosted Embedded Signup. Logs non-secret IDs; never shows or logs the auth code."""
+    params = dict(request.query_params)
+    safe = {k: v for k, v in params.items() if k not in {"code", "access_token", "token"}}
+    logger.info("embedded_signup_redirect", extra={"params": safe, "has_code": "code" in params})
+    error = params.get("error") or params.get("error_message") or params.get("error_reason")
+    ids = "".join(
+        f"<li><strong>{k}</strong>: {html.escape(v)}</li>" for k, v in safe.items()
+        if k in {"waba_id", "phone_number_id", "business_id", "state"}
+    )
+    if error:
+        body = (f"<p>Meta returned an error: <strong>{html.escape(error)}</strong></p>"
+                "<p>Please take a screenshot of this page and send it to the developer.</p>")
+        return _page("Connection not completed", body)
+    body = ("<p>✅ Your WhatsApp number has been connected to the H2H assistant.</p>"
+            "<p>Keep using the WhatsApp Business app on your phone as normal. You can close this page.</p>"
+            + (f"<ul>{ids}</ul>" if ids else ""))
+    return _page("WhatsApp connected", body)
