@@ -11,6 +11,7 @@ from app.api.v1 import (
     health,
     knowledge,
     leads,
+    legal,
     notifications,
     webhooks,
 )
@@ -22,6 +23,7 @@ def build_router() -> APIRouter:
     root = APIRouter()
     root.include_router(health.router)
     root.include_router(webhooks.router)  # exactly /webhooks/whatsapp (GET + POST)
+    root.include_router(legal.router)  # /privacy, /terms, /data-deletion (Meta app settings)
     v1 = APIRouter(prefix=settings.api_v1_prefix)
     for module in (auth, conversations, notifications, customers, leads, business, knowledge, campaigns, ai,
                    admin):
