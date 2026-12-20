@@ -1,5 +1,12 @@
 # Changelog
 
+## 2026-12-20: Coexistence go-live (+91 81219 99243)
+
+- **Staff reply pauses the AI** (Coexistence): with `TAKEOVER_ON_BUSINESS_APP_REPLY=true`, a reply sent by staff
+  from the WhatsApp Business app (`smb_message_echoes`) switches that chat to HUMAN_ACTIVE, and the AI stays quiet
+  there even in `ALWAYS_REPLY` mode. The AI comes back after `HUMAN_TAKEOVER_AUTO_RELEASE_MINUTES` without staff
+  activity. Other chats are unaffected.
+
 ## 2026-12-06: prompt h2h-support-v8 (human Tenglish, real branch details)
 
 - **Startup seeding** (`AUTO_SEED`, default on): business, branches, services and knowledge are loaded on

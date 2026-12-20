@@ -208,8 +208,12 @@ class AIOrchestrator:
                       message_type: str = "text") -> OrchestrationResult:
         mode = AutomationMode(conversation.automation_mode)
         always = self.settings.always_reply
-        if always and mode != AutomationMode.AI_ACTIVE:
-            # Always-reply mode: no human takeover; put the conversation back on AI.
+        staff_pause = mode == AutomationMode.HUMAN_ACTIVE and rs.takeover_on_business_app_reply
+        if always and mode != AutomationMode.AI_ACTIVE and not staff_pause:
+            # Always-reply mode: no escalation pause; put the conversation back on AI.
+            # Exception (Coexistence): when staff reply from the WhatsApp Business app and
+            # TAKEOVER_ON_BUSINESS_APP_REPLY is on, the AI stays quiet in that chat until
+            # HUMAN_TAKEOVER_AUTO_RELEASE_MINUTES pass without staff activity.
             conversation.automation_mode = AutomationMode.AI_ACTIVE.value
             await self.session.commit()
             mode = AutomationMode.AI_ACTIVE
