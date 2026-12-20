@@ -92,7 +92,9 @@ def provider_config(settings: Settings, provider: str | None = None) -> Provider
             raise RuntimeError("GROQ_API_KEY and GROQ_MODEL are required")
         return ProviderConfig("groq", settings.groq_api_key or "", settings.groq_model or "",
                               settings.groq_base_url, settings.groq_temperature, settings.groq_max_tokens,
-                              settings.groq_timeout_seconds, settings.groq_max_retries, **common)
+                              settings.groq_timeout_seconds, settings.groq_max_retries,
+                              (("reasoning_effort", settings.groq_reasoning_effort),)
+                              if settings.groq_reasoning_effort else (), **common)
     raise RuntimeError(f"Unsupported LLM provider {provider}")
 
 

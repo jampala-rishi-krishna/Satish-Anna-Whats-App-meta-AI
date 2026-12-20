@@ -92,6 +92,9 @@ class Settings(BaseSettings):
     groq_max_tokens: int = 800
     groq_timeout_seconds: float = 30
     groq_max_retries: int = 3
+    # Only sent when non-empty. Use "low" for reasoning models such as openai/gpt-oss-120b
+    # (fast replies); leave empty for non-reasoning models.
+    groq_reasoning_effort: Literal["low", "medium", "high", ""] = ""
 
     # --- Jev / TypeSafe (structured decisions) -----------------------------------------
     typesafe_api_key: str | None = None
